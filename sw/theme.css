@@ -757,6 +757,9 @@ input,
   border: 1px solid var(--sw-line-soft);
 }
 
+.sw-note + .sw-note { margin-top: .6rem; }
+.sw-note--setup strong { color: var(--sw-ink); font-weight: 600; }
+
 /* --------------------------------------------------------------- 響應式 */
 @media screen and (max-width: 76.1875em) {
   .md-nav--primary .md-nav__title {
