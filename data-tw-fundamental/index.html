@@ -1125,6 +1125,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#景氣指標" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        景氣指標
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="景氣指標">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#取得指定景氣指標歷史資訊" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        取得指定景氣指標歷史資訊
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#相關頁面" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2699,6 +2727,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#景氣指標" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        景氣指標
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="景氣指標">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#取得指定景氣指標歷史資訊" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        取得指定景氣指標歷史資訊
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#相關頁面" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2727,7 +2783,7 @@
 
 
 <h1 id="基本面">基本面</h1>
-<p>月營收、季財報（損益、資產負債、現金流量、財務比率）、EPS／ROE／本益比、股利、資本支出、公司基本資料、庫藏股。</p>
+<p>月營收、季財報（損益、資產負債、現金流量、財務比率）、EPS／ROE／本益比、股利、資本支出、公司基本資料、庫藏股、景氣指標。</p>
 <p>所有表格都以 <code>api.Data.get(表名, ...)</code> 取得。範例代號為 2330，欄位、資料區間與輸出皆為實際回傳結果；各分類一覽見 <a href="../data-tw-list/">台股資料一覽</a>。</p>
 <table>
 <thead>
@@ -2756,6 +2812,10 @@
 <tr>
 <td>公司資料</td>
 <td><a href="#公司基本資料"><code>公司基本資料</code></a><br><a href="#個股資本支出-單檔股票多個區間"><code>個股資本支出-單檔股票多個區間</code></a><br><a href="#查詢庫藏股資訊-單股多期"><code>查詢庫藏股資訊-單股多期</code></a></td>
+</tr>
+<tr>
+<td>景氣指標</td>
+<td><a href="#取得指定景氣指標歷史資訊"><code>取得指定景氣指標歷史資訊</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -3238,9 +3298,49 @@
 </span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>  2024-06-05     2330   台積電  1.0      6.0     買回註銷       2024-06-06       2024-08-05                598.0
 </span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>…（另有 4 欄，見欄位清單）
 </span></code></pre></div>
+<h2 id="景氣指標">景氣指標</h2>
+<h3 id="取得指定景氣指標歷史資訊">取得指定景氣指標歷史資訊</h3>
+<p>台灣與美國的領先指標、同時指標，每月一筆，一次回傳四個指標。</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;取得指定景氣指標歷史資訊&#39;</span><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>參數</td>
+<td>無</td>
+</tr>
+<tr>
+<td>資料區間</td>
+<td>2021-03 ~ 2026-10，每個指標 68 個月（2026-12-24）</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>欄位（4）</summary>
+<p><code>指標</code>、<code>名稱</code>、<code>日期</code>、<code>點數</code></p>
+</details>
+<div class="language-text highlight"><span class="filename">輸出（2026-12-24）</span><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>  指標         名稱       日期   點數
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>TWlead 台灣領先指標 2021-03-01 103.23
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>TWlead 台灣領先指標 2021-04-01  102.5
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>TWlead 台灣領先指標 2021-05-01 101.83
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">說明</p>
+<ul>
+<li><code>指標</code> 的值：<code>TWlead</code> 台灣領先指標、<code>TWmeanwhile</code> 台灣同時指標、<code>USlead</code> 美國領先指標、<code>USmeanwhile</code> 美國同時指標。</li>
+<li><code>日期</code> 標在每月 1 號（2026-10-01 代表 2026 年 10 月），是資料所屬月份，不是公布日。</li>
+<li>沒有數值的月份 <code>點數</code> 是 NaN（例：美國兩個指標的 2025 年 10 月與 2026 年 2 月）。</li>
+</ul>
+</div>
 <h2 id="相關頁面">相關頁面</h2>
 <ul>
-<li><a href="../data-tw-list/">台股資料一覽</a>：87 張表依用途分類</li>
+<li><a href="../data-tw-list/">台股資料一覽</a>：95 張表依用途分類</li>
 <li><a href="../data-get/">表格查詢 api.Data</a>：<code>get_table()</code> 與 <code>get()</code> 的用法</li>
 <li><a href="../data-history/">資料期間與頻率</a>：各頻率的資料期間</li>
 </ul>

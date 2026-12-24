@@ -1054,6 +1054,39 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#產業個股清單產業多空" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        產業個股清單(產業多空)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#細產業個股清單" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        細產業個股清單
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#查詢產業主題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        查詢產業主題
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#即將下市及過去五年下市股票-多檔股票最新時間" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2560,6 +2593,39 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#產業個股清單產業多空" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        產業個股清單(產業多空)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#細產業個股清單" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        細產業個股清單
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#查詢產業主題" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        查詢產業主題
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#即將下市及過去五年下市股票-多檔股票最新時間" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2815,7 +2881,7 @@
 
 
 <h1 id="清單與事件">清單與事件</h1>
-<p>上市櫃清單、商品檔、產業對照、下市股票、當沖標的、處置／注意／全額交割、暫停交易、分盤交易、股市行事曆。</p>
+<p>上市櫃清單、商品檔、產業對照、產業與細產業個股清單、產業主題、下市股票、當沖標的、處置／注意／全額交割、暫停交易、分盤交易、股市行事曆。</p>
 <p>所有表格都以 <code>api.Data.get(表名, ...)</code> 取得。範例代號為 2330，欄位、資料區間與輸出皆為實際回傳結果；各分類一覽見 <a href="../data-tw-list/">台股資料一覽</a>。</p>
 <table>
 <thead>
@@ -2827,7 +2893,7 @@
 <tbody>
 <tr>
 <td>證券清單</td>
-<td><a href="#上市櫃etf清單含當沖限制"><code>上市櫃/ETF清單(含當沖限制)</code></a><br><a href="#台股商品檔"><code>台股商品檔</code></a><br><a href="#台股產業對照表"><code>台股產業對照表</code></a><br><a href="#產業個股清單"><code>產業個股清單</code></a><br><a href="#即將下市及過去五年下市股票-多檔股票最新時間"><code>即將下市及過去五年下市股票-多檔股票最新時間</code></a></td>
+<td><a href="#上市櫃etf清單含當沖限制"><code>上市櫃/ETF清單(含當沖限制)</code></a><br><a href="#台股商品檔"><code>台股商品檔</code></a><br><a href="#台股產業對照表"><code>台股產業對照表</code></a><br><a href="#產業個股清單"><code>產業個股清單</code></a><br><a href="#產業個股清單產業多空"><code>產業個股清單(產業多空)</code></a><br><a href="#細產業個股清單"><code>細產業個股清單</code></a><br><a href="#查詢產業主題"><code>查詢產業主題</code></a><br><a href="#即將下市及過去五年下市股票-多檔股票最新時間"><code>即將下市及過去五年下市股票-多檔股票最新時間</code></a></td>
 </tr>
 <tr>
 <td>當沖</td>
@@ -2994,9 +3060,124 @@
 <li><code>sector</code> 不在合法值中時，會出現 <code>KeyError: 'symbol'</code>。</li>
 </ul>
 </div>
+<h3 id="產業個股清單產業多空">產業個股清單(產業多空)</h3>
+<p><code>產業多空</code> 某個產業的所有個股。</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;產業個股清單(產業多空)&#39;</span><span class="p">,</span> <span class="s1">&#39;食品&#39;</span><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>參數</td>
+<td><code>typeName</code>( <code>產業多空</code>中的<code>name</code>)</td>
+</tr>
+<tr>
+<td>資料區間</td>
+<td>最新</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>欄位（3）</summary>
+<p><code>symbol</code>、<code>name</code>、<code>typeName</code></p>
+</details>
+<div class="language-text highlight"><span class="filename">輸出（2026-12-24）</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>symbol name typeName
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  1201 味全     食品
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  1203 味王     食品
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>  1210 大成     食品
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">說明</p>
+<ul>
+<li><code>typeName</code> 填 <code>產業多空</code> 的 <code>name</code>（例：<code>食品</code>、<code>IC-封測</code>），不在合法值中時回傳空表。</li>
+<li>個股範圍包含上市、上櫃與興櫃。</li>
+<li>與 <code>產業個股清單</code> 的分類不同：這張表用 <code>產業多空</code> 的產業名稱，<code>產業個股清單</code> 用 <code>台股產業對照表</code> 的 <code>指數彙編分類</code>。</li>
+</ul>
+</div>
+<h3 id="細產業個股清單">細產業個股清單</h3>
+<p><code>細產業多空</code> 某個細產業的所有個股。</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;細產業個股清單&#39;</span><span class="p">,</span> <span class="s1">&#39;食品加工&#39;</span><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>參數</td>
+<td><code>typeName</code>( <code>細產業多空</code>中的<code>name</code>)</td>
+</tr>
+<tr>
+<td>資料區間</td>
+<td>最新</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>欄位（3）</summary>
+<p><code>symbol</code>、<code>name</code>、<code>typeName</code></p>
+</details>
+<div class="language-text highlight"><span class="filename">輸出（2026-12-24）</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>symbol name typeName
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>  1203 味王 食品加工
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>  1220 台榮 食品加工
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>  1227 佳格 食品加工
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">說明</p>
+<ul>
+<li><code>typeName</code> 填 <code>細產業多空</code> 的 <code>name</code>（例：<code>食品加工</code>），不在合法值中時回傳空表。</li>
+<li>個股範圍包含上市、上櫃與興櫃。</li>
+</ul>
+</div>
+<h3 id="查詢產業主題">查詢產業主題</h3>
+<p>產業主題清單：主題名稱、說明與所屬類別。</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢產業主題&#39;</span><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>參數</td>
+<td>無</td>
+</tr>
+<tr>
+<td>資料區間</td>
+<td>最新</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>欄位（4）</summary>
+<p><code>id</code>、<code>title</code>、<code>description</code>、<code>category</code></p>
+</details>
+<div class="language-text highlight"><span class="filename">輸出（2026-12-24）</span><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>                 id              title                           description category
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>advanced-packaging… 先進封測｜封裝量測   提供先進封裝製程所需的光學量測、AO… 先進封測
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>advanced-packaging… 先進封測｜封裝設備 提供先進封裝核心製程所需機台，涵蓋濕… 先進封測
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>advanced-packaging… 先進封測｜封測代工       涵蓋主流 OSAT 代工、特殊封裝製… 先進封測
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">說明</p>
+<ul>
+<li>欄位：<code>id</code> 主題代號、<code>title</code> 主題名稱、<code>description</code> 主題說明、<code>category</code> 類別（例：<code>先進封測</code>、<code>AI 伺服器</code>）。</li>
+<li>一個主題一列（2026-12-24 共 96 個主題、27 個類別）。</li>
+</ul>
+</div>
 <h3 id="即將下市及過去五年下市股票-多檔股票最新時間">即將下市及過去五年下市股票-多檔股票最新時間</h3>
 <p>即將下市及過去五年下市的股票：上市日、下市日、市場。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;即將下市及過去五年下市股票-多檔股票最新時間&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;即將下市及過去五年下市股票-多檔股票最新時間&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -3020,15 +3201,15 @@
 <summary>欄位（6）</summary>
 <p><code>股票代號</code>、<code>股票名稱</code>、<code>上市日</code>、<code>下市日</code>、<code>市場</code>、<code>ETF</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>股票代號       股票名稱     上市日     下市日 市場 ETF
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    0054     元大台商50 2007-07-16 2022-05-27    1   1
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  00718B 富邦中國政策債 2018-02-08 2025-06-18    2   1
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>  00721B  元大中國債3-5 2018-02-01 2024-10-14    2   1
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>股票代號       股票名稱     上市日     下市日 市場 ETF
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    0054     元大台商50 2007-07-16 2022-05-27    1   1
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>  00718B 富邦中國政策債 2018-02-08 2025-06-18    2   1
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>  00721B  元大中國債3-5 2018-02-01 2024-10-14    2   1
 </span></code></pre></div>
 <h2 id="當沖">當沖</h2>
 <h3 id="可現股當沖標的">可現股當沖標的</h3>
 <p>今天可現股當沖的股票清單。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;可現股當沖標的&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;可現股當沖標的&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -3052,14 +3233,14 @@
 <summary>欄位（3）</summary>
 <p><code>股票代號</code>、<code>股票名稱</code>、<code>日期</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>股票代號       股票名稱       日期
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>  00625K     富邦上証+R 2026-10-30
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>  00636K  國泰中國A50+U 2026-10-30
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>  00643K 群益深証中小+R 2026-10-30
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>股票代號       股票名稱       日期
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>  00625K     富邦上証+R 2026-10-30
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>  00636K  國泰中國A50+U 2026-10-30
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>  00643K 群益深証中小+R 2026-10-30
 </span></code></pre></div>
 <h3 id="禁現沖標的">禁現沖標的</h3>
 <p>今天禁止現股當沖的股票清單。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;禁現沖標的&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;禁現沖標的&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -3083,15 +3264,15 @@
 <summary>欄位（2）</summary>
 <p><code>股票代號</code>、<code>股票名稱</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>股票代號       股票名稱
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>  00625K     富邦上証+R
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  00636K  國泰中國A50+U
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>  00643K 群益深証中小+R
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>股票代號       股票名稱
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>  00625K     富邦上証+R
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>  00636K  國泰中國A50+U
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>  00643K 群益深証中小+R
 </span></code></pre></div>
 <h2 id="處置與注意">處置與注意</h2>
 <h3 id="處置股票">處置股票</h3>
 <p>目前處置中的股票：處置起迄、處置內容、撮合時間。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;處置股票&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;處置股票&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -3115,14 +3296,14 @@
 <summary>欄位（6）</summary>
 <p><code>股票代號</code>、<code>股票名稱</code>、<code>處置時間起</code>、<code>處置時間迄</code>、<code>處置內容</code>、<code>撮合時間</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>股票代號 股票名稱 處置時間起 處置時間迄                        處置內容 撮合時間
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    2466   冠西電 2026-10-30 2026-11-05 １處置原因：該有價證券之交易，…      2.0
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    3287   廣寰科 2026-10-22 2026-10-30           * 公布日期：115/10/2…      2.0
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    3354     律勝 2026-10-28 2026-11-03           * 公布日期：115/10/2…      2.0
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>股票代號 股票名稱 處置時間起 處置時間迄                        處置內容 撮合時間
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>    2466   冠西電 2026-10-30 2026-11-05 １處置原因：該有價證券之交易，…      2.0
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>    3287   廣寰科 2026-10-22 2026-10-30           * 公布日期：115/10/2…      2.0
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>    3354     律勝 2026-10-28 2026-11-03           * 公布日期：115/10/2…      2.0
 </span></code></pre></div>
 <h3 id="取得最新處置資料">取得最新處置資料</h3>
 <p>最新處置股票，附處置次數、最快處置日期、近 6 日漲跌幅、成交量倍數、週轉率等。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;取得最新處置資料&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;取得最新處置資料&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -3146,15 +3327,15 @@
 <summary>欄位（14）</summary>
 <p><code>date</code>、<code>symbol</code>、<code>處置次數</code>、<code>最快處置日期</code>、<code>收盤價</code>、<code>本益比</code>、<code>近6日漲跌幅</code>、<code>成交量倍數</code>、<code>週轉率</code>、<code>近6日價差</code>、<code>前1日近6日當沖比</code>、<code>近30日漲跌幅</code>、<code>前1日券資比</code>、<code>punishArticleList</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>      date symbol 處置次數 最快處置日期 收盤價 本益比 近6日漲跌幅 成交量倍數 週轉率
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>2026-10-29   2033 再次處置   2026-11-03   69.8 205.29        5.76     1.1107  2.235
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>2026-10-29   2221 再次處置   2026-11-03  159.5  52.64       23.64     0.8884 6.0508
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>2026-10-29   2455 再次處置   2026-11-04  484.0 118.63       -0.31     1.6547 8.9896
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>…（另有 5 欄，見欄位清單）
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>      date symbol 處置次數 最快處置日期 收盤價 本益比 近6日漲跌幅 成交量倍數 週轉率
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>2026-10-29   2033 再次處置   2026-11-03   69.8 205.29        5.76     1.1107  2.235
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>2026-10-29   2221 再次處置   2026-11-03  159.5  52.64       23.64     0.8884 6.0508
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>2026-10-29   2455 再次處置   2026-11-04  484.0 118.63       -0.31     1.6547 8.9896
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>…（另有 5 欄，見欄位清單）
 </span></code></pre></div>
 <h3 id="取得最新預測處置資料">取得最新預測處置資料</h3>
 <p>可能被處置的股票（預測）：處置次數、最快處置日期、警示進度、各款條件的達成狀態。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;取得最新預測處置資料&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;取得最新預測處置資料&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -3178,11 +3359,11 @@
 <summary>欄位（16）</summary>
 <p><code>date</code>、<code>mkt</code>、<code>symbol</code>、<code>處置次數</code>、<code>最快處置日期</code>、<code>處置天數</code>、<code>處置時間</code>、<code>警示狀態進度</code>、<code>收盤價</code>、<code>isUp</code>、<code>是否符合處置</code>、<code>優先處置情境</code>、<code>articles</code>、<code>注意風險次數</code>、<code>最快處置剩餘次數</code>、<code>articleSet</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>      date mkt symbol 處置次數 最快處置日期 處置天數 處置時間  警示狀態進度 收盤價
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>2026-10-29 TSE   2033 再次處置   2026-11-03      5.0      2.0     10日有6日   66.9
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>2026-10-29 OTC   2221 再次處置   2026-11-03      5.0      2.0 連續3日第一款  164.5
-</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>2026-10-29 TSE   2455 再次處置   2026-11-04      5.0      2.0       連續5日  439.0
-</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>…（另有 7 欄，見欄位清單）
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>      date mkt symbol 處置次數 最快處置日期 處置天數 處置時間  警示狀態進度 收盤價
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>2026-10-29 TSE   2033 再次處置   2026-11-03      5.0      2.0     10日有6日   66.9
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>2026-10-29 OTC   2221 再次處置   2026-11-03      5.0      2.0 連續3日第一款  164.5
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>2026-10-29 TSE   2455 再次處置   2026-11-04      5.0      2.0       連續5日  439.0
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>…（另有 7 欄，見欄位清單）
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">說明</p>
@@ -3192,7 +3373,7 @@
 </div>
 <h3 id="批次取得個股預測處置資料">批次取得個股預測處置資料</h3>
 <p>指定代號的處置預測，欄位同 <code>取得最新預測處置資料</code>，一檔一列。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;批次取得個股預測處置資料&#39;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;2033&#39;</span><span class="p">,</span> <span class="s1">&#39;2221&#39;</span><span class="p">])</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;批次取得個股預測處置資料&#39;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;2033&#39;</span><span class="p">,</span> <span class="s1">&#39;2221&#39;</span><span class="p">])</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -3216,10 +3397,10 @@
 <summary>欄位（16）</summary>
 <p><code>date</code>、<code>mkt</code>、<code>symbol</code>、<code>處置次數</code>、<code>最快處置日期</code>、<code>處置天數</code>、<code>處置時間</code>、<code>警示狀態進度</code>、<code>收盤價</code>、<code>isUp</code>、<code>是否符合處置</code>、<code>優先處置情境</code>、<code>articles</code>、<code>注意風險次數</code>、<code>最快處置剩餘次數</code>、<code>articleSet</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>      date mkt symbol 處置次數 最快處置日期 處置天數 處置時間  警示狀態進度 收盤價
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>2026-10-29 TSE   2033 再次處置   2026-11-03      5.0      2.0     10日有6日   66.9
-</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>2026-10-29 OTC   2221 再次處置   2026-11-03      5.0      2.0 連續3日第一款  164.5
-</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>…（另有 7 欄，見欄位清單）
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>      date mkt symbol 處置次數 最快處置日期 處置天數 處置時間  警示狀態進度 收盤價
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>2026-10-29 TSE   2033 再次處置   2026-11-03      5.0      2.0     10日有6日   66.9
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>2026-10-29 OTC   2221 再次處置   2026-11-03      5.0      2.0 連續3日第一款  164.5
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>…（另有 7 欄，見欄位清單）
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">說明</p>
@@ -3229,7 +3410,7 @@
 </div>
 <h3 id="查詢個股歷史處置起訖-單股多期">查詢個股歷史處置起訖-單股多期</h3>
 <p>單一股票的歷史處置紀錄：事件日、公告日、處置迄日、處置措施、處置條件。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢個股歷史處置起訖-單股多期&#39;</span><span class="p">,</span> <span class="s1">&#39;2330&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢個股歷史處置起訖-單股多期&#39;</span><span class="p">,</span> <span class="s1">&#39;2330&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -3253,15 +3434,15 @@
 <summary>欄位（11）</summary>
 <p><code>事件日</code>、<code>股票代號</code>、<code>股票名稱</code>、<code>事件類型</code>、<code>公告日</code>、<code>處置迄日</code>、<code>處置措施</code>、<code>處置條件</code>、<code>分盤間隔時間(分)</code>、<code>處置內容</code>、<code>市場別</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>    事件日 股票代號 股票名稱 事件類型     公告日 處置迄日 處置措施 處置條件 分盤間隔時間(分)
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>2001-10-12     2330   台積電 注意股票 2001-10-12      NaT                                0.0
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>2003-02-10     2330   台積電 注意股票 2003-02-10      NaT                                0.0
-</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>2024-08-05     2330   台積電 注意股票 2024-08-05      NaT                                0.0
-</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>…（另有 2 欄，見欄位清單）
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>    事件日 股票代號 股票名稱 事件類型     公告日 處置迄日 處置措施 處置條件 分盤間隔時間(分)
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>2001-10-12     2330   台積電 注意股票 2001-10-12      NaT                                0.0
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>2003-02-10     2330   台積電 注意股票 2003-02-10      NaT                                0.0
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>2024-08-05     2330   台積電 注意股票 2024-08-05      NaT                                0.0
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>…（另有 2 欄，見欄位清單）
 </span></code></pre></div>
 <h3 id="注意股票">注意股票</h3>
 <p>最新的注意股票：當年度累積次數、注意交易資訊。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;注意股票&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;注意股票&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -3285,14 +3466,14 @@
 <summary>欄位（5）</summary>
 <p><code>股票代號</code>、<code>股票名稱</code>、<code>日期</code>、<code>當年度累積次數</code>、<code>注意交易資訊</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>股票代號 股票名稱       日期 當年度累積次數                   注意交易資訊
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>    1569     濱川 2026-10-29            5.0 最近六個營業日(自當日之前一個…
-</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>    2221     大甲 2026-10-29           21.0  最近六個營業日(含當日)累積之…
-</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>    2455     全新 2026-10-29           69.0        10月29日之本益比為 118…
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>股票代號 股票名稱       日期 當年度累積次數                   注意交易資訊
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>    1569     濱川 2026-10-29            5.0 最近六個營業日(自當日之前一個…
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>    2221     大甲 2026-10-29           21.0  最近六個營業日(含當日)累積之…
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>    2455     全新 2026-10-29           69.0        10月29日之本益比為 118…
 </span></code></pre></div>
 <h3 id="全額交割股">全額交割股</h3>
 <p>目前的全額交割股清單。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;全額交割股&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;全額交割股&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -3316,15 +3497,15 @@
 <summary>欄位（2）</summary>
 <p><code>股票代號</code>、<code>股票名稱</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>股票代號 股票名稱
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>    1213     大飲
-</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>    1538     正峰
-</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>    1589  永冠-KY
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>股票代號 股票名稱
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>    1213     大飲
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>    1538     正峰
+</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a>    1589  永冠-KY
 </span></code></pre></div>
 <h2 id="暫停與分盤">暫停與分盤</h2>
 <h3 id="今日暫停交易">今日暫停交易</h3>
 <p>今日暫停交易的股票：暫停與恢復的日期、時間。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;今日暫停交易&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;今日暫停交易&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -3348,14 +3529,14 @@
 <summary>欄位（7）</summary>
 <p><code>股票代號</code>、<code>股票名稱</code>、<code>日期</code>、<code>暫停交易日期</code>、<code>暫停交易時間</code>、<code>恢復交易日期</code>、<code>恢復交易時間</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>股票代號 股票名稱       日期 暫停交易日期 暫停交易時間 恢復交易日期 恢復交易時間
-</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>    1589  永冠-KY 2026-10-30   2026-04-07        00:00   2026-11-18        00:00
-</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>    4207     環泰 2026-10-30   2026-10-29        00:00   2026-11-09        00:00
-</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>    4738 大同精化 2026-10-30   2026-10-29        00:00   2026-11-09        00:00
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>股票代號 股票名稱       日期 暫停交易日期 暫停交易時間 恢復交易日期 恢復交易時間
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>    1589  永冠-KY 2026-10-30   2026-04-07        00:00   2026-11-18        00:00
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>    4207     環泰 2026-10-30   2026-10-29        00:00   2026-11-09        00:00
+</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a>    4738 大同精化 2026-10-30   2026-10-29        00:00   2026-11-09        00:00
 </span></code></pre></div>
 <h3 id="分盤交易">分盤交易</h3>
 <p>目前變更交易、分盤交易、管理股票的清單。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;分盤交易&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;分盤交易&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -3379,15 +3560,15 @@
 <summary>欄位（6）</summary>
 <p><code>股票代號</code>、<code>股票名稱</code>、<code>日期</code>、<code>變更交易</code>、<code>分盤交易</code>、<code>管理股票</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>股票代號 股票名稱       日期 變更交易 分盤交易 管理股票
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>    1213     大飲 2026-10-30        1                  
-</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>    1538     正峰 2026-10-30        1                  
-</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>    1589  永冠-KY 2026-10-30        1                  
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>股票代號 股票名稱       日期 變更交易 分盤交易 管理股票
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>    1213     大飲 2026-10-30        1                  
+</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>    1538     正峰 2026-10-30        1                  
+</span><span id="__span-37-4"><a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a>    1589  永冠-KY 2026-10-30        1                  
 </span></code></pre></div>
 <h2 id="行事曆">行事曆</h2>
 <h3 id="股市行事曆-多檔股票最新時間">股市行事曆-多檔股票最新時間</h3>
 <p>全市場股市行事曆：除權息、股東會、法說會等事件與連結。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;股市行事曆-多檔股票最新時間&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;股市行事曆-多檔股票最新時間&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -3411,14 +3592,14 @@
 <summary>欄位（6）</summary>
 <p><code>股票代號</code>、<code>股票名稱</code>、<code>事件日期</code>、<code>事件</code>、<code>訊息</code>、<code>相關連結</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>股票代號   股票名稱   事件日期       事件                         訊息         相關連結
-</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>  01001T 土銀富邦R1 2026-12-08 股東臨時會                                              
-</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>    1101       台泥 2026-08-31     法說會 說明公司營運簡介、ESG、公司… https://www.tai…
-</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a>    1101       台泥 2026-07-01 資券恢復日          於 2026/07/01:現金…                 
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>股票代號   股票名稱   事件日期       事件                         訊息         相關連結
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>  01001T 土銀富邦R1 2026-12-08 股東臨時會                                              
+</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>    1101       台泥 2026-08-31     法說會 說明公司營運簡介、ESG、公司… https://www.tai…
+</span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a>    1101       台泥 2026-07-01 資券恢復日          於 2026/07/01:現金…                 
 </span></code></pre></div>
 <h3 id="股市行事曆-單檔股票多個區間">股市行事曆-單檔股票多個區間</h3>
 <p>單一股票的行事曆事件。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;股市行事曆-單檔股票多個區間&#39;</span><span class="p">,</span> <span class="s1">&#39;2330&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;股市行事曆-單檔股票多個區間&#39;</span><span class="p">,</span> <span class="s1">&#39;2330&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -3446,14 +3627,14 @@
 <summary>欄位（6）</summary>
 <p><code>日期</code>、<code>股票代號</code>、<code>股票名稱</code>、<code>事件</code>、<code>訊息</code>、<code>相關連結</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>      日期 股票代號 股票名稱       事件                            訊息         相關連結
-</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>2026-03-03     2330   台積電     法說會 就公司已公開之財務數字、經營績… https://investo…
-</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>2026-03-11     2330   台積電 融券回補日             於 2026/03/17:現金…                 
-</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a>2026-03-11     2330   台積電     停券日             於 2026/03/17:現金…                 
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>      日期 股票代號 股票名稱       事件                            訊息         相關連結
+</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>2026-03-03     2330   台積電     法說會 就公司已公開之財務數字、經營績… https://investo…
+</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>2026-03-11     2330   台積電 融券回補日             於 2026/03/17:現金…                 
+</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a>2026-03-11     2330   台積電     停券日             於 2026/03/17:現金…                 
 </span></code></pre></div>
 <h2 id="相關頁面">相關頁面</h2>
 <ul>
-<li><a href="../data-tw-list/">台股資料一覽</a>：87 張表依用途分類</li>
+<li><a href="../data-tw-list/">台股資料一覽</a>：95 張表依用途分類</li>
 <li><a href="../data-get/">表格查詢 api.Data</a>：<code>get_table()</code> 與 <code>get()</code> 的用法</li>
 <li><a href="../data-history/">資料期間與頻率</a>：各頻率的資料期間</li>
 </ul>

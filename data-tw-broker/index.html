@@ -964,6 +964,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#查詢分點標籤及分點資訊" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        查詢分點標籤及分點資訊
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2421,6 +2432,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#查詢分點標籤及分點資訊" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        查詢分點標籤及分點資訊
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2605,7 +2627,7 @@
 
 
 <h1 id="券商分點">券商分點</h1>
-<p>主力分點買賣超、單一分點進出、產業分點、個股券商買賣超排行。</p>
+<p>分點標籤、主力分點買賣超、單一分點進出、產業分點、個股券商買賣超排行。</p>
 <p>所有表格都以 <code>api.Data.get(表名, ...)</code> 取得。範例代號為 2330，欄位、資料區間與輸出皆為實際回傳結果；各分類一覽見 <a href="../data-tw-list/">台股資料一覽</a>。</p>
 <table>
 <thead>
@@ -2617,7 +2639,7 @@
 <tbody>
 <tr>
 <td>找分點</td>
-<td><a href="#查詢近100日買賣張數加總_高至低排序"><code>查詢近100日買賣張數加總_高至低排序</code></a></td>
+<td><a href="#查詢近100日買賣張數加總_高至低排序"><code>查詢近100日買賣張數加總_高至低排序</code></a><br><a href="#查詢分點標籤及分點資訊"><code>查詢分點標籤及分點資訊</code></a></td>
 </tr>
 <tr>
 <td>個股的主力分點</td>
@@ -2671,10 +2693,49 @@
 <li>把兩欄組成 <code>f"{分點代號} {分點名稱}"</code> 就是其他分點表要的 <code>brokerId</code>。</li>
 </ul>
 </div>
+<h3 id="查詢分點標籤及分點資訊">查詢分點標籤及分點資訊</h3>
+<p>分點標籤與所屬分點：當沖、短線、隔日沖、波段、外資、官股。</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢分點標籤及分點資訊&#39;</span><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>參數</td>
+<td>無</td>
+</tr>
+<tr>
+<td>資料區間</td>
+<td>最新</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>欄位（4）</summary>
+<p><code>標籤</code>、<code>分點代號</code>、<code>分點名稱</code>、<code>分點</code></p>
+</details>
+<div class="language-text highlight"><span class="filename">輸出（2026-12-24）</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>標籤 分點代號 分點名稱          分點
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>當沖     1440     美林     1440 美林
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>當沖     1650     瑞銀     1650 瑞銀
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>當沖     2180     亞東 2180 亞    東
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">說明</p>
+<ul>
+<li>每個標籤與分點的組合一列；同一個分點可能有多個標籤（例：<code>1440 美林</code> 同時是當沖與外資）。</li>
+<li><code>分點</code> 欄保留原始字串（可能含連續空白），可直接當作其他分點表的 <code>brokerId</code>。</li>
+<li><code>分點名稱</code> 已去除空白，適合顯示與比對。</li>
+</ul>
+</div>
 <h2 id="個股的主力分點">個股的主力分點</h2>
 <h3 id="查詢top15主力分點買賣超加總資料指定起訖日">查詢TOP15主力分點買賣超加總資料(指定起訖日)</h3>
 <p>指定起訖日內，這檔股票買超、賣超各前 15 名的分點與張數、金額、均價。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢TOP15主力分點買賣超加總資料(指定起訖日)&#39;</span><span class="p">,</span> <span class="s1">&#39;2330&#39;</span><span class="p">,</span> <span class="s1">&#39;20261001&#39;</span><span class="p">,</span> <span class="s1">&#39;20261029&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢TOP15主力分點買賣超加總資料(指定起訖日)&#39;</span><span class="p">,</span> <span class="s1">&#39;2330&#39;</span><span class="p">,</span> <span class="s1">&#39;20261001&#39;</span><span class="p">,</span> <span class="s1">&#39;20261029&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -2698,15 +2759,15 @@
 <summary>欄位（13）</summary>
 <p><code>買賣超排名</code>、<code>券商代號</code>、<code>券商名稱</code>、<code>買(張)</code>、<code>賣(張)</code>、<code>買賣超(張)</code>、<code>買賣總和(張)</code>、<code>買入金額(百萬)</code>、<code>賣出金額(百萬)</code>、<code>成交金額(百萬)</code>、<code>成交均價</code>、<code>買入均價</code>、<code>賣出均價</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>買賣超排名    券商代號 券商名稱    買(張)    賣(張) 買賣超(張) 買賣總和(張)   買入金額(百萬) 賣出金額(百萬)
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>       1.0 9A00 永豐金   永豐金 21228.338   6205.02  15023.318    27433.358   52125.07860232 15313.08790654
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>       2.0   9100 群益     群益 10467.852  1519.658   8948.194     11987.51   25777.22532593  3763.38954533
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>       3.0   9800 元大     元大 34577.636 26405.367   8172.269    60983.003 85216.490551429… 64752.21998329
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>…（另有 4 欄，見欄位清單）
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>買賣超排名    券商代號 券商名稱    買(張)    賣(張) 買賣超(張) 買賣總和(張)   買入金額(百萬) 賣出金額(百萬)
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>       1.0 9A00 永豐金   永豐金 21228.338   6205.02  15023.318    27433.358   52125.07860232 15313.08790654
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>       2.0   9100 群益     群益 10467.852  1519.658   8948.194     11987.51   25777.22532593  3763.38954533
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>       3.0   9800 元大     元大 34577.636 26405.367   8172.269    60983.003 85216.490551429… 64752.21998329
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>…（另有 4 欄，見欄位清單）
 </span></code></pre></div>
 <h3 id="查詢買超賣超topn主力分點n日加總資料">查詢買超賣超TOPN主力分點n日加總資料</h3>
 <p>指定起訖日內，這檔股票買超、賣超各前 N 名分點的加總張數、金額、均價。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢買超賣超TOPN主力分點n日加總資料&#39;</span><span class="p">,</span> <span class="s1">&#39;2330&#39;</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="s1">&#39;20261001&#39;</span><span class="p">,</span> <span class="s1">&#39;20261029&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢買超賣超TOPN主力分點n日加總資料&#39;</span><span class="p">,</span> <span class="s1">&#39;2330&#39;</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="s1">&#39;20261001&#39;</span><span class="p">,</span> <span class="s1">&#39;20261029&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -2730,11 +2791,11 @@
 <summary>欄位（15）</summary>
 <p><code>rownum</code>、<code>broker_id</code>、<code>broker_name</code>、<code>buy_volume</code>、<code>sell_volume</code>、<code>total</code>、<code>buy_amount</code>、<code>sell_amount</code>、<code>amount</code>、<code>volume</code>、<code>avg_price</code>、<code>buy_avg_price</code>、<code>sell_avg_price</code>、<code>買賣</code>、<code>股票代號</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>rownum   broker_id broker_name buy_volume sell_volume      total     buy_amount    sell_amount          amount
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>   1.0 9A00 永豐金      永豐金 21228338.0   6205020.0 15023318.0 52125078602.32 15313087906.54  67438166508.86
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>   2.0   9100 群益        群益 10467852.0   1519658.0  8948194.0 25777225325.93  3763389545.33  29540614871.26
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>   3.0   9800 元大        元大 34577636.0  26405367.0  8172269.0 85216490551.43 64752219983.29 149968710534.72
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>…（另有 6 欄，見欄位清單）
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>rownum   broker_id broker_name buy_volume sell_volume      total     buy_amount    sell_amount          amount
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>   1.0 9A00 永豐金      永豐金 21228338.0   6205020.0 15023318.0 52125078602.32 15313087906.54  67438166508.86
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>   2.0   9100 群益        群益 10467852.0   1519658.0  8948194.0 25777225325.93  3763389545.33  29540614871.26
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>   3.0   9800 元大        元大 34577636.0  26405367.0  8172269.0 85216490551.43 64752219983.29 149968710534.72
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>…（另有 6 欄，見欄位清單）
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">說明</p>
@@ -2744,7 +2805,7 @@
 </div>
 <h3 id="個股券商買賣超top10-單檔股票多個區間">個股券商買賣超Top10-單檔股票多個區間</h3>
 <p>每日買超、賣超前 10 名的券商。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;個股券商買賣超Top10-單檔股票多個區間&#39;</span><span class="p">,</span> <span class="s1">&#39;2330&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;個股券商買賣超Top10-單檔股票多個區間&#39;</span><span class="p">,</span> <span class="s1">&#39;2330&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -2772,15 +2833,15 @@
 <summary>欄位（41）</summary>
 <p><code>日期</code>、<code>買超1</code>、<code>買超2</code>、<code>買超3</code>、<code>買超4</code>、<code>買超5</code>、<code>買超6</code>、<code>買超7</code>、<code>買超8</code>、<code>買超9</code>、<code>買超10</code>、<code>賣超1</code>、<code>賣超2</code>、<code>賣超3</code>、<code>賣超4</code>、<code>賣超5</code>、<code>賣超6</code>、<code>賣超7</code>、<code>賣超8</code>、<code>賣超9</code>、<code>賣超10</code>、<code>買超1(券商)</code>、<code>買超2(券商)</code>、<code>買超3(券商)</code>、<code>買超4(券商)</code>、<code>買超5(券商)</code>、<code>買超6(券商)</code>、<code>買超7(券商)</code>、<code>買超8(券商)</code>、<code>買超9(券商)</code>、<code>買超10(券商)</code>、<code>賣超1(券商)</code>、<code>賣超2(券商)</code>、<code>賣超3(券商)</code>、<code>賣超4(券商)</code>、<code>賣超5(券商)</code>、<code>賣超6(券商)</code>、<code>賣超7(券商)</code>、<code>賣超8(券商)</code>、<code>賣超9(券商)</code>、<code>賣超10(券商)</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>      日期  買超1  買超2  買超3  買超4  買超5  買超6  買超7  買超8
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>2022-10-24 3069.0 2144.0  790.0  679.0  514.0  437.0  412.0  339.0
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>2022-10-25 2823.0 1491.0 1421.0  730.0  496.0  423.0  397.0  385.0
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>2022-10-26 7042.0 4492.0 3714.0 3675.0 2850.0 2245.0 1824.0 1277.0
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>…（另有 32 欄，見欄位清單）
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>      日期  買超1  買超2  買超3  買超4  買超5  買超6  買超7  買超8
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>2022-10-24 3069.0 2144.0  790.0  679.0  514.0  437.0  412.0  339.0
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>2022-10-25 2823.0 1491.0 1421.0  730.0  496.0  423.0  397.0  385.0
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>2022-10-26 7042.0 4492.0 3714.0 3675.0 2850.0 2245.0 1824.0 1277.0
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>…（另有 32 欄，見欄位清單）
 </span></code></pre></div>
 <h3 id="前15大主力券商買賣超佔比-多檔股票最新時間">前15大主力券商買賣超佔比-多檔股票最新時間</h3>
 <p>全市場最新一日：前 15 大主力券商近 1／5／10／20／60 日買賣超佔成交量比例。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;前15大主力券商買賣超佔比-多檔股票最新時間&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;前15大主力券商買賣超佔比-多檔股票最新時間&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -2804,15 +2865,15 @@
 <summary>欄位（8）</summary>
 <p><code>股票代號</code>、<code>股票名稱</code>、<code>日期</code>、<code>近1日前15大主力買賣超％</code>、<code>近5日前15大主力買賣超％</code>、<code>近10日前15大主力買賣超％</code>、<code>近20日前15大主力買賣超％</code>、<code>近60日前15大主力買賣超％</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>股票代號         股票名稱       日期 近1日前15大主力買賣超％ 近5日前15大主力買賣超％ 近10日前15大主力買賣超％ 近20日前15大主力買賣超％ 近60日前15大主力買賣超％
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  00400A 主動國泰動能高息 2026-10-29                  -39.89                   -34.1                    -35.8                    -30.0                     -2.6
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  00401A 主動摩根台灣鑫收 2026-10-29                  -31.95                   -21.1                    -34.5                    -29.8                    -14.4
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>  00402A 主動安聯美國科技 2026-10-29                    1.43                     3.3                      3.7                     53.9                     49.8
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>股票代號         股票名稱       日期 近1日前15大主力買賣超％ 近5日前15大主力買賣超％ 近10日前15大主力買賣超％ 近20日前15大主力買賣超％ 近60日前15大主力買賣超％
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>  00400A 主動國泰動能高息 2026-10-29                  -39.89                   -34.1                    -35.8                    -30.0                     -2.6
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>  00401A 主動摩根台灣鑫收 2026-10-29                  -31.95                   -21.1                    -34.5                    -29.8                    -14.4
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>  00402A 主動安聯美國科技 2026-10-29                    1.43                     3.3                      3.7                     53.9                     49.8
 </span></code></pre></div>
 <h2 id="單一分點">單一分點</h2>
 <h3 id="查詢近100日該分點資料">查詢近100日該分點資料</h3>
 <p>單一分點在這檔股票近 100 日的每日買賣張數與均價。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢近100日該分點資料&#39;</span><span class="p">,</span> <span class="s1">&#39;2330&#39;</span><span class="p">,</span> <span class="s1">&#39;9268 凱基台北&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢近100日該分點資料&#39;</span><span class="p">,</span> <span class="s1">&#39;2330&#39;</span><span class="p">,</span> <span class="s1">&#39;9268 凱基台北&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -2836,10 +2897,10 @@
 <summary>欄位（6）</summary>
 <p><code>日期</code>、<code>買(張)</code>、<code>賣(張)</code>、<code>買賣超(張)</code>、<code>買入均價</code>、<code>賣出均價</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>      日期   買(張)   賣(張) 買賣超(張) 買入均價 賣出均價
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>2026-05-06  1185.32 2302.276  -1116.956  2259.19  2260.09
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>2026-05-07  750.486 2058.334  -1307.848  2320.22  2319.08
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>2026-05-08 1769.245 1745.365      23.88  2290.89  2292.36
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>      日期   買(張)   賣(張) 買賣超(張) 買入均價 賣出均價
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>2026-05-06  1185.32 2302.276  -1116.956  2259.19  2260.09
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>2026-05-07  750.486 2058.334  -1307.848  2320.22  2319.08
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>2026-05-08 1769.245 1745.365      23.88  2290.89  2292.36
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">說明</p>
@@ -2849,7 +2910,7 @@
 </div>
 <h3 id="查詢分點最新top10買賣超資料">查詢分點最新TOP10買賣超資料</h3>
 <p>單一分點最新一日買超、賣超各前 10 名的股票。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢分點最新TOP10買賣超資料&#39;</span><span class="p">,</span> <span class="s1">&#39;9268 凱基台北&#39;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢分點最新TOP10買賣超資料&#39;</span><span class="p">,</span> <span class="s1">&#39;9268 凱基台北&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -2873,10 +2934,10 @@
 <summary>欄位（5）</summary>
 <p><code>日期</code>、<code>股票代號</code>、<code>股票名稱</code>、<code>買賣超(張)</code>、<code>買賣超排名</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>      日期 股票代號         股票名稱 買賣超(張) 買賣超排名
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>2026-10-29    00712   復華富時不動產    26981.0        1.0
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>2026-10-29   00981B 第一金優選非投債     6686.0        2.0
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>2026-10-29   009829  大華韓國KOSPI50   5181.002        3.0
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>      日期 股票代號         股票名稱 買賣超(張) 買賣超排名
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>2026-10-29    00712   復華富時不動產    26981.0        1.0
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>2026-10-29   00981B 第一金優選非投債     6686.0        2.0
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>2026-10-29   009829  大華韓國KOSPI50   5181.002        3.0
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">說明</p>
@@ -2886,7 +2947,7 @@
 </div>
 <h3 id="查詢分點近n日top15買賣超資料">查詢分點近N日Top15買賣超資料</h3>
 <p>單一分點近 N 日買超、賣超各前 15 名的股票。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢分點近N日Top15買賣超資料&#39;</span><span class="p">,</span> <span class="s1">&#39;9268 凱基台北&#39;</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢分點近N日Top15買賣超資料&#39;</span><span class="p">,</span> <span class="s1">&#39;9268 凱基台北&#39;</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -2910,10 +2971,10 @@
 <summary>欄位（8）</summary>
 <p><code>股票代號</code>、<code>股票名稱</code>、<code>買賣超(張)</code>、<code>買賣超排名</code>、<code>更新時間</code>、<code>券商代號</code>、<code>起日期</code>、<code>迄日期</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>股票代號         股票名稱 買賣超(張) 買賣超排名         更新時間      券商代號           起日期           迄日期
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>  00403A   主動統一升級50 460298.015        1.0 2026-09-23 13:4… 9268 凱基台北 2026-09-16 00:0… 2026-09-22 00:0…
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>  00981A 主動統一台股增長 164744.333        2.0 2026-09-23 13:4… 9268 凱基台北 2026-09-16 00:0… 2026-09-22 00:0…
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>  00409A   主動復華全球50   140494.1        3.0 2026-09-23 13:4… 9268 凱基台北 2026-09-16 00:0… 2026-09-22 00:0…
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>股票代號         股票名稱 買賣超(張) 買賣超排名         更新時間      券商代號           起日期           迄日期
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>  00403A   主動統一升級50 460298.015        1.0 2026-09-23 13:4… 9268 凱基台北 2026-09-16 00:0… 2026-09-22 00:0…
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>  00981A 主動統一台股增長 164744.333        2.0 2026-09-23 13:4… 9268 凱基台北 2026-09-16 00:0… 2026-09-22 00:0…
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>  00409A   主動復華全球50   140494.1        3.0 2026-09-23 13:4… 9268 凱基台北 2026-09-16 00:0… 2026-09-22 00:0…
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">說明</p>
@@ -2925,7 +2986,7 @@
 <h2 id="全市場">全市場</h2>
 <h3 id="查詢近n日單一分點買賣超20的股票及重點分點">查詢近N日單一分點買賣超&gt;20%的股票及重點分點</h3>
 <p>近 N 日單一分點買賣超佔該股成交量 20% 以上的股票與分點。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢近N日單一分點買賣超&gt;20%的股票及重點分點&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢近N日單一分點買賣超&gt;20%的股票及重點分點&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -2949,10 +3010,10 @@
 <summary>欄位（8）</summary>
 <p><code>股票代號</code>、<code>買賣</code>、<code>broker_id</code>、<code>broker_name</code>、<code>buy_sell_volume</code>、<code>volume_percentage</code>、<code>buy_avg_price</code>、<code>sell_avg_price</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>股票代號 買賣     broker_id broker_name buy_sell_volu… volume_percen… buy_avg_price sell_avg_price
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>  00400A 賣超 9268 凱基台北    凱基台北      5400000.0          25.81          14.5          14.38
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>  00401A 賣超     9800 元大        元大       983665.0          20.91         13.48          13.57
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>  00402A 買超     9800 元大        元大      1281497.0          27.34          9.64           9.68
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>股票代號 買賣     broker_id broker_name buy_sell_volu… volume_percen… buy_avg_price sell_avg_price
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>  00400A 賣超 9268 凱基台北    凱基台北      5400000.0          25.81          14.5          14.38
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>  00401A 賣超     9800 元大        元大       983665.0          20.91         13.48          13.57
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>  00402A 買超     9800 元大        元大      1281497.0          27.34          9.64           9.68
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">說明</p>
@@ -2962,7 +3023,7 @@
 </div>
 <h3 id="查詢粗產業近n日分點買賣超金額top15資料">查詢粗產業近N日分點買賣超金額Top15資料</h3>
 <p>某個粗產業近 N 日買賣超金額前 15 名的分點。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢粗產業近N日分點買賣超金額Top15資料&#39;</span><span class="p">,</span> <span class="s1">&#39;水泥&#39;</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;查詢粗產業近N日分點買賣超金額Top15資料&#39;</span><span class="p">,</span> <span class="s1">&#39;水泥&#39;</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -2986,10 +3047,10 @@
 <summary>欄位（8）</summary>
 <p><code>rownum</code>、<code>broker_id</code>、<code>broker_name</code>、<code>amount</code>、<code>買賣</code>、<code>industry</code>、<code>startDate</code>、<code>endDate</code></p>
 </details>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>rownum     broker_id broker_name      amount 買賣 industry  startDate    endDate
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>   1.0     1650 瑞銀        瑞銀 506904431.0 買超     水泥 2026-10-29 2026-10-21
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>   2.0     9200 凱基        凱基 295457167.0 買超     水泥 2026-10-29 2026-10-21
-</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>   3.0 1470 台灣摩根    台灣摩根 268445507.0 買超     水泥 2026-10-29 2026-10-21
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>rownum     broker_id broker_name      amount 買賣 industry  startDate    endDate
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>   1.0     1650 瑞銀        瑞銀 506904431.0 買超     水泥 2026-10-29 2026-10-21
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>   2.0     9200 凱基        凱基 295457167.0 買超     水泥 2026-10-29 2026-10-21
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>   3.0 1470 台灣摩根    台灣摩根 268445507.0 買超     水泥 2026-10-29 2026-10-21
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">說明</p>
@@ -3001,7 +3062,7 @@
 </div>
 <h2 id="相關頁面">相關頁面</h2>
 <ul>
-<li><a href="../data-tw-list/">台股資料一覽</a>：87 張表依用途分類</li>
+<li><a href="../data-tw-list/">台股資料一覽</a>：95 張表依用途分類</li>
 <li><a href="../data-get/">表格查詢 api.Data</a>：<code>get_table()</code> 與 <code>get()</code> 的用法</li>
 <li><a href="../data-history/">資料期間與頻率</a>：各頻率的資料期間</li>
 </ul>

@@ -2647,7 +2647,7 @@
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">t</span> <span class="o">=</span> <span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get_table</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s1">&#39;dic&#39;</span><span class="p">)</span>         <span class="c1"># 回傳 {分段: {表名: 參數}}</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">sec</span> <span class="ow">in</span> <span class="n">t</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">sec</span><span class="p">]</span>
 </span></code></pre></div>
-<p>可用的表依帳號方案而定，以 <code>get_table()</code> 列出的為準；方案內的台股表共 87 張。每張表的用途、資料區間與欄位見 <a href="../data-tw-list/">台股資料一覽</a>。</p>
+<p>可用的表依帳號方案而定，以 <code>get_table()</code> 列出的為準；本手冊收錄的台股表共 95 張。每張表的用途、資料區間與欄位見 <a href="../data-tw-list/">台股資料一覽</a>。</p>
 <h3 id="參數標記">參數標記</h3>
 <p><code>get_table()</code> 以下列標記表示每張表需要的參數，<code>get()</code> 依標記的順序傳入：</p>
 <table>
@@ -2683,6 +2683,11 @@
 <td><code>"symbol" ,minutes(1/3/5/15/30/60)</code></td>
 <td>代號、分鐘數</td>
 <td><code>api.Data.get('取得歷史分K(含加權/櫃買指數)', '2330', 15)</code></td>
+</tr>
+<tr>
+<td><code>"symbol" 或 List[symbol、...]</code></td>
+<td>代號或代號 list</td>
+<td><code>api.Data.get('取得個股分K內外盤', ['2330', '0050'])</code></td>
 </tr>
 <tr>
 <td><code>List[symbol、...]</code></td>
@@ -2801,7 +2806,7 @@
 </table>
 <h2 id="相關頁面">相關頁面</h2>
 <ul>
-<li><a href="../data-tw-list/">台股資料一覽</a>：台股 87 張表依用途分類，各表的參數、資料區間與欄位</li>
+<li><a href="../data-tw-list/">台股資料一覽</a>：台股 95 張表依用途分類，各表的參數、資料區間與欄位</li>
 <li><a href="../usdata/">美股資料 api.USData</a>：美股表格查詢</li>
 <li><a href="../msmp/">矩陣資料 MSMP</a>：全市場橫向運算使用本機快取的矩陣</li>
 <li><a href="../api-data/">api.Data／USData</a>：API 參考</li>

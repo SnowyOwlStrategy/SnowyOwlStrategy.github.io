@@ -2447,7 +2447,7 @@
 
 
 <h1 id="台股資料一覽">台股資料一覽</h1>
-<p><code>api.Data</code> 提供的台股表格依用途分為 7 類，2026-10-29 實測共 <strong>87 張</strong>表。所有表格都以同一個方法取得：</p>
+<p><code>api.Data</code> 提供的台股表格依用途分為 7 類，實測共 <strong>95 張</strong>表。所有表格都以同一個方法取得：</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">api</span><span class="o">.</span><span class="n">Data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;表名&#39;</span><span class="p">,</span> <span class="n">參數</span><span class="o">...</span><span class="p">)</span>     <span class="c1"># 回傳 pandas.DataFrame</span>
 </span></code></pre></div>
 <h2 id="參數與資料區間">參數與資料區間</h2>
@@ -2655,7 +2655,7 @@
 </tbody>
 </table>
 <h2 id="基本面">基本面</h2>
-<p>月營收、季財報（損益、資產負債、現金流量、財務比率）、EPS／ROE／本益比、股利、資本支出、公司基本資料、庫藏股。各表的資料區間、欄位與範例輸出見 <a href="../data-tw-fundamental/">基本面</a>。</p>
+<p>月營收、季財報（損益、資產負債、現金流量、財務比率）、EPS／ROE／本益比、股利、資本支出、公司基本資料、庫藏股、景氣指標。各表的資料區間、欄位與範例輸出見 <a href="../data-tw-fundamental/">基本面</a>。</p>
 <table>
 <thead>
 <tr>
@@ -2735,10 +2735,15 @@
 <td><code>symbol</code></td>
 <td>庫藏股：董事會決議日、買回用途、預定買回期間與價格區間、預計／實際買回股數、平均買價。</td>
 </tr>
+<tr>
+<td><a href="../data-tw-fundamental/#取得指定景氣指標歷史資訊"><code>取得指定景氣指標歷史資訊</code></a></td>
+<td>無</td>
+<td>台灣與美國的領先指標、同時指標，每月一筆，一次回傳四個指標。</td>
+</tr>
 </tbody>
 </table>
 <h2 id="盤中與分-k">盤中與分 K</h2>
-<p>個股分 K（即時與歷史）、盤中產業資金流。各表的資料區間、欄位與範例輸出見 <a href="../data-tw-intraday/">盤中與分 K</a>。</p>
+<p>個股分 K（即時與歷史）、個股分 K 內外盤、盤中產業資金流、產業與細產業多空。各表的資料區間、欄位與範例輸出見 <a href="../data-tw-intraday/">盤中與分 K</a>。</p>
 <table>
 <thead>
 <tr>
@@ -2779,6 +2784,11 @@
 <td>指定日期（含）往前 5 個交易日的 1 分 K。</td>
 </tr>
 <tr>
+<td><a href="../data-tw-intraday/#取得個股分k內外盤"><code>取得個股分K內外盤</code></a></td>
+<td><code>symbol</code> 或 代號 list</td>
+<td>最後一個交易日每分鐘的內外盤成交量、成交金額、資金淨流與淨比，可一次查多檔。</td>
+</tr>
+<tr>
 <td><a href="../data-tw-intraday/#粗產業多盤中"><code>粗產業多(盤中)</code></a></td>
 <td>無</td>
 <td>盤中上漲的粗產業：漲跌幅、淨比、淨流、總市值、市值漲跌幅。</td>
@@ -2798,10 +2808,20 @@
 <td>無</td>
 <td>下跌的粗產業：漲跌、漲跌幅、淨比、淨流（不分市場）。</td>
 </tr>
+<tr>
+<td><a href="../data-tw-intraday/#產業多空"><code>產業多空</code></a></td>
+<td>無</td>
+<td>所有產業的市值漲跌幅、總市值與熱門標記，一個產業一列。</td>
+</tr>
+<tr>
+<td><a href="../data-tw-intraday/#細產業多空"><code>細產業多空</code></a></td>
+<td>無</td>
+<td>所有細產業的市值漲跌幅、總市值與熱門標記，一個細產業一列。</td>
+</tr>
 </tbody>
 </table>
 <h2 id="券商分點">券商分點</h2>
-<p>主力分點買賣超、單一分點進出、產業分點、個股券商買賣超排行。各表的資料區間、欄位與範例輸出見 <a href="../data-tw-broker/">券商分點</a>。</p>
+<p>分點標籤、主力分點買賣超、單一分點進出、產業分點、個股券商買賣超排行。各表的資料區間、欄位與範例輸出見 <a href="../data-tw-broker/">券商分點</a>。</p>
 <table>
 <thead>
 <tr>
@@ -2815,6 +2835,11 @@
 <td><a href="../data-tw-broker/#查詢近100日買賣張數加總_高至低排序"><code>查詢近100日買賣張數加總_高至低排序</code></a></td>
 <td><code>symbol</code></td>
 <td>這檔股票近 100 日有交易的所有分點（<code>分點代號</code>、<code>分點名稱</code>），用來組 <code>brokerId</code>。</td>
+</tr>
+<tr>
+<td><a href="../data-tw-broker/#查詢分點標籤及分點資訊"><code>查詢分點標籤及分點資訊</code></a></td>
+<td>無</td>
+<td>分點標籤與所屬分點：當沖、短線、隔日沖、波段、外資、官股。</td>
 </tr>
 <tr>
 <td><a href="../data-tw-broker/#查詢top15主力分點買賣超加總資料指定起訖日"><code>查詢TOP15主力分點買賣超加總資料(指定起訖日)</code></a></td>
@@ -2937,7 +2962,7 @@
 </tbody>
 </table>
 <h2 id="清單與事件">清單與事件</h2>
-<p>上市櫃清單、商品檔、產業對照、下市股票、當沖標的、處置／注意／全額交割、暫停交易、分盤交易、股市行事曆。各表的資料區間、欄位與範例輸出見 <a href="../data-tw-event/">清單與事件</a>。</p>
+<p>上市櫃清單、商品檔、產業對照、產業與細產業個股清單、產業主題、下市股票、當沖標的、處置／注意／全額交割、暫停交易、分盤交易、股市行事曆。各表的資料區間、欄位與範例輸出見 <a href="../data-tw-event/">清單與事件</a>。</p>
 <table>
 <thead>
 <tr>
@@ -2966,6 +2991,21 @@
 <td><a href="../data-tw-event/#產業個股清單"><code>產業個股清單</code></a></td>
 <td><code>sector</code>( <code>台股產業對照表</code>中的<code>指數彙編分類</code>)</td>
 <td>某個產業分類下的所有個股。</td>
+</tr>
+<tr>
+<td><a href="../data-tw-event/#產業個股清單產業多空"><code>產業個股清單(產業多空)</code></a></td>
+<td><code>typeName</code>( <code>產業多空</code>中的<code>name</code>)</td>
+<td><code>產業多空</code> 某個產業的所有個股。</td>
+</tr>
+<tr>
+<td><a href="../data-tw-event/#細產業個股清單"><code>細產業個股清單</code></a></td>
+<td><code>typeName</code>( <code>細產業多空</code>中的<code>name</code>)</td>
+<td><code>細產業多空</code> 某個細產業的所有個股。</td>
+</tr>
+<tr>
+<td><a href="../data-tw-event/#查詢產業主題"><code>查詢產業主題</code></a></td>
+<td>無</td>
+<td>產業主題清單：主題名稱、說明與所屬類別。</td>
 </tr>
 <tr>
 <td><a href="../data-tw-event/#即將下市及過去五年下市股票-多檔股票最新時間"><code>即將下市及過去五年下市股票-多檔股票最新時間</code></a></td>
