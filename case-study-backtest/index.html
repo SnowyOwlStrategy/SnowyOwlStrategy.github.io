@@ -2798,7 +2798,7 @@
 </tr>
 <tr>
 <td><code>capital</code> 要設多少？</td>
-<td>在這個寫法下沒有作用。<code>qty &gt;= 1</code> 走固定口數路徑，<code>capital</code> 不參與計算；實測設 10 萬、100 萬、1 億，報表數字完全相同</td>
+<td><code>qty &gt;= 1</code> 時 <code>capital</code> 不影響股數與損益，只決定報酬率的分母。看單一規則的績效用預設的 <code>0</code>；看整個帳戶的報酬率時填帳戶資金</td>
 </tr>
 <tr>
 <td>報表看哪一欄？</td>
@@ -2833,8 +2833,8 @@
 </tr>
 <tr>
 <td><code>capital</code></td>
-<td>不生效</td>
-<td>生效，作為資金約束（<code>generate_report(..., capital=1_000_000)</code>）</td>
+<td>選填，只作為報酬率的本金</td>
+<td>必填，作為資金約束（<code>generate_report(..., capital=1_000_000)</code>）</td>
 </tr>
 <tr>
 <td>報表欄位</td>
@@ -2986,7 +2986,7 @@
 </tbody>
 </table>
 <h3 id="要特別說明的規格組合報表的欄位">要特別說明的規格：組合報表的欄位</h3>
-<p><code>rp.report</code> 中，<code>Strategy</code> 以外的每一欄都是「該檔獨佔全部資金」的單獨視角，逐檔加總不等於 <code>Strategy</code>。實測（2026-11-23，5 檔各 <code>1/5</code>、<code>capital=10_000_000</code>）：逐檔 <code>Invest</code> 加總為 10,768,933，<code>Strategy</code> 為 9,372,687。</p>
+<p><code>rp.report</code> 中，<code>Strategy</code> 以外的每一欄都是「該檔獨佔全部資金」的單獨視角，逐檔加總不等於 <code>Strategy</code>。實測（2026-12-24，5 檔各 <code>1/5</code>、<code>capital=10_000_000</code>）：每一檔的 <code>Invest</code> 都是 10,000,000，加總為 50,000,000，<code>Strategy</code> 為 10,000,000；逐檔 <code>NetProfit</code> 加總為 3,265,166，<code>Strategy</code> 為 2,851,262。</p>
 <h3 id="建議追問_1">建議追問</h3>
 <table>
 <thead>
@@ -2998,7 +2998,7 @@
 <tbody>
 <tr>
 <td><code>capital</code> 有生效嗎？</td>
-<td>以 <code>qty=1</code> 固定口數下單時走向量化路徑，<code>capital</code> 不參與計算。要讓 <code>capital</code> 生效，使用比例下單（<code>qty &lt; 1</code>）</td>
+<td>以 <code>qty=1</code> 固定口數下單時，<code>capital</code> 不影響口數，只改變報酬率的分母。要以資金決定口數，使用比例下單（<code>qty &lt; 1</code>）</td>
 </tr>
 <tr>
 <td>會不會有隱性槓桿？</td>

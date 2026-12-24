@@ -2512,7 +2512,7 @@
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">api</span><span class="o">.</span><span class="n">bt</span><span class="o">.</span><span class="n">generate_report</span><span class="p">))</span>
 </span></code></pre></div>
 <div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>(name: str = &#39;strategy&#39;, symbol: str = &#39;symbol&#39;, tax_long: float = 0, tax_short: float = 0, daytrade_discount: float = 1, fee: float = 0, unit: int = 1, margin_long: float = 1, margin_short: float = 1, lot_size: str = &#39;inf,0,floor,1&#39;) -&gt; None
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>(core_dic: dict, margin_call: float = 0, capital=1000000, benchmark=None)
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>(core_dic: dict, margin_call: float = 0, capital=0, benchmark=None, net_cost=False)
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -2572,7 +2572,7 @@
 </span><span id="__span-4-42"><a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a><span class="n">cfg</span> <span class="o">=</span> <span class="n">bt</span><span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;MA20_60_2330&#39;</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="n">SYM</span><span class="p">,</span>
 </span><span id="__span-4-43"><a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a>                <span class="n">fee</span><span class="o">=</span><span class="mf">0.001425</span><span class="p">,</span> <span class="n">tax_long</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">tax_short</span><span class="o">=</span><span class="mf">0.003</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># 個股稅率（ETF 用 0.001）</span>
 </span><span id="__span-4-44"><a id="__codelineno-4-44" name="__codelineno-4-44" href="#__codelineno-4-44"></a><span class="n">bench</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">&#39;DateTime&#39;</span><span class="p">)[</span><span class="s1">&#39;收盤價&#39;</span><span class="p">]</span>                           <span class="c1"># buy&amp;hold 對照</span>
-</span><span id="__span-4-45"><a id="__codelineno-4-45" name="__codelineno-4-45" href="#__codelineno-4-45"></a><span class="n">rp</span> <span class="o">=</span> <span class="n">bt</span><span class="o">.</span><span class="n">generate_report</span><span class="p">({</span><span class="n">cfg</span><span class="p">:</span> <span class="n">core</span><span class="p">},</span> <span class="n">capital</span><span class="o">=</span><span class="mi">1_000_000</span><span class="p">,</span> <span class="n">benchmark</span><span class="o">=</span><span class="n">bench</span><span class="p">)</span>
+</span><span id="__span-4-45"><a id="__codelineno-4-45" name="__codelineno-4-45" href="#__codelineno-4-45"></a><span class="n">rp</span> <span class="o">=</span> <span class="n">bt</span><span class="o">.</span><span class="n">generate_report</span><span class="p">({</span><span class="n">cfg</span><span class="p">:</span> <span class="n">core</span><span class="p">},</span> <span class="n">benchmark</span><span class="o">=</span><span class="n">bench</span><span class="p">)</span>
 </span><span id="__span-4-46"><a id="__codelineno-4-46" name="__codelineno-4-46" href="#__codelineno-4-46"></a><span class="n">rp</span><span class="o">.</span><span class="n">dashboard</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s1">&#39;dashboard_ma.html&#39;</span><span class="p">,</span> <span class="n">view</span><span class="o">=</span><span class="s1">&#39;web&#39;</span><span class="p">)</span>      <span class="c1"># ★ 腳本裡要給 path；&#39;web&#39; = 存檔並開瀏覽器</span>
 </span></code></pre></div>
 <p>說明：</p>
@@ -2644,7 +2644,7 @@
 <p>逐筆交易的屬性名稱是 <code>rp.trade_detail</code>。各表欄位見 <a href="../backtest-report/">商品設定與績效報告</a>。</p>
 <h2 id="多檔組合">多檔組合</h2>
 <p><code>Core</code> 一次處理一個商品。回測多檔組合時，每檔各建立一個策略實例，再把 <code>{config: core}</code> 字典一起交給 <code>generate_report()</code>，在報告中合併成組合。</p>
-<p>要讓多檔共用一份資金，下單數量填 0～1 的比例（投入當下資金的比例），<code>capital</code> 才會生效；數量填 1 以上的固定數量時，<code>capital</code> 不參與計算。</p>
+<p>要讓多檔共用一份資金，下單數量填 0～1 的比例（投入當下資金的比例），並以 <code>capital</code> 填入起始資金；數量填 1 以上的固定數量時，<code>capital</code> 不影響數量，只作為報酬率的本金。</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">core_dic</span> <span class="o">=</span> <span class="p">{}</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">SYMS</span><span class="p">:</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">c</span> <span class="o">=</span> <span class="n">PctStrategy</span><span class="p">()</span>                  <span class="c1"># 每檔一個策略實例，進場數量為 1/檔數</span>
@@ -2662,7 +2662,7 @@
 <li>其餘各欄（以 <code>config.name</code> 命名）是該檔獨占全部資金的單獨結果，加總不等於 <code>Strategy</code>。</li>
 </ul>
 <h3 id="進場比例與資金">進場比例與資金</h3>
-<p>比例下單時，每筆進場的資金 ＝ 起始資金 ＋ 進場時間之前已實現的損益，不扣除未平倉部位占用的資金。多檔同時持有時，每檔都以同一份資金計算口數，比例 × 同時持有檔數大於 1 時，總部位會超過資金。比例取 <code>1/檔數</code>，總部位不會超過資金。</p>
+<p>比例下單時，每筆進場的資金 ＝ 起始資金 ＋ 到進場時間為止已實現的損益，不扣除未平倉部位占用的資金。多檔同時持有時，每檔都以同一份資金計算口數，比例 × 同時持有檔數大於 1 時，總部位會超過資金。比例取 <code>1/檔數</code>，總部位維持在資金的範圍內。</p>
 <p>資金 × 比例不足以買進一個單位（例如以張計時的一張台股）時，該筆口數依 <code>lot_size</code> 的 <code>floor</code> 取整為 0。詳細的計算方式見 <a href="../backtest-report/">商品設定與績效報告</a>。</p>
 <h2 id="錯誤處理">錯誤處理</h2>
 <table>
@@ -2676,8 +2676,8 @@
 <tbody>
 <tr>
 <td><code>RuntimeError: make_daily: 每日損益全為 0，無法產生報表。</code><br><code>常見原因是 pandas / numpy 版本不相容導致索引對不起來，...</code></td>
-<td>所有交易的口數都是 0。最常見的情況是比例下單時，資金 × 比例買不起一張（台股一張 1000 股），口數取整為 0</td>
-<td>提高 <code>capital</code>、減少檔數，或改用 <code>unit=1</code> 以股計</td>
+<td>所有交易的口數都是 0。最常見的情況是比例下單時沒有填 <code>capital</code>，或資金 × 比例買不起一張（台股一張 1000 股），口數取整為 0</td>
+<td>填入 <code>capital</code>；已填時提高 <code>capital</code>、減少檔數，或改用 <code>unit=1</code> 以股計</td>
 </tr>
 </tbody>
 </table>

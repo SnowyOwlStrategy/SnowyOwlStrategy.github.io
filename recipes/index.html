@@ -2943,7 +2943,7 @@
 </span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="n">cfg</span> <span class="o">=</span> <span class="n">bt</span><span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;MA20_60_2330&#39;</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="n">SYM</span><span class="p">,</span>
 </span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>                <span class="n">fee</span><span class="o">=</span><span class="mf">0.001425</span><span class="p">,</span> <span class="n">tax_long</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">tax_short</span><span class="o">=</span><span class="mf">0.003</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># 個股稅率（ETF 用 0.001）</span>
 </span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="n">bench</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">&#39;DateTime&#39;</span><span class="p">)[</span><span class="s1">&#39;收盤價&#39;</span><span class="p">]</span>                           <span class="c1"># buy&amp;hold 對照</span>
-</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="n">rp</span> <span class="o">=</span> <span class="n">bt</span><span class="o">.</span><span class="n">generate_report</span><span class="p">({</span><span class="n">cfg</span><span class="p">:</span> <span class="n">core</span><span class="p">},</span> <span class="n">capital</span><span class="o">=</span><span class="mi">1_000_000</span><span class="p">,</span> <span class="n">benchmark</span><span class="o">=</span><span class="n">bench</span><span class="p">)</span>
+</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="n">rp</span> <span class="o">=</span> <span class="n">bt</span><span class="o">.</span><span class="n">generate_report</span><span class="p">({</span><span class="n">cfg</span><span class="p">:</span> <span class="n">core</span><span class="p">},</span> <span class="n">benchmark</span><span class="o">=</span><span class="n">bench</span><span class="p">)</span>
 </span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="n">rp</span><span class="o">.</span><span class="n">dashboard</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s1">&#39;dashboard_ma.html&#39;</span><span class="p">,</span> <span class="n">view</span><span class="o">=</span><span class="s1">&#39;web&#39;</span><span class="p">)</span>      <span class="c1"># ★ 腳本裡要給 path；&#39;web&#39; = 存檔並開瀏覽器</span>
 </span></code></pre></div>
 <p>說明：</p>
@@ -2960,7 +2960,7 @@
 <li>部位：每檔 <code>qty = 1/檔數</code></li>
 <li>資金：<code>capital=10_000_000</code></li>
 </ul>
-<p><code>qty</code> 填 0～1 的比例時，<code>capital</code> 才會生效。以固定口數下單時走向量化路徑，<code>capital</code> 不參與計算。</p>
+<p><code>qty</code> 填 0～1 的比例時，口數由 <code>capital</code> 換算，<code>capital</code> 必填。以固定口數下單時，<code>capital</code> 不影響口數，只作為報酬率的本金。</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">SYMS</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;2330&#39;</span><span class="p">,</span> <span class="s1">&#39;2317&#39;</span><span class="p">,</span> <span class="s1">&#39;2454&#39;</span><span class="p">,</span> <span class="s1">&#39;1301&#39;</span><span class="p">,</span> <span class="s1">&#39;2882&#39;</span><span class="p">]</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">W</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">SYMS</span><span class="p">)</span>                     <span class="c1"># ★ 1/檔數 是安全上限，見下方說明</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
@@ -2996,7 +2996,7 @@
 <ul>
 <li><code>rp.report</code> 只有 <code>Strategy</code> 欄是組合的績效；其餘各欄是「該檔獨佔全部資金」的單獨視角，逐檔加總不等於 <code>Strategy</code>。</li>
 <li>權重上限是 <code>1/檔數</code>：<code>capital</code> 只累加已實現損益，不扣除未平倉部位佔用的資金。N 檔同時進場時，每檔都以同一份 <code>capital</code> 的比例計算口數，<code>weight × 同時持有檔數 &gt; 1</code> 就形成隱性槓桿。</li>
-<li><code>capital × weight</code> 買不起一個交易單位（台股以張計為 1000 股）時，<code>floor</code> 會把口數取整為 0；所有口數都為 0 時會出現 <code>RuntimeError: make_daily: 每日損益全為 0</code>。此訊息提到版本相容性，但在這種情況下原因是資金不足。處理方式：提高 <code>capital</code>、減少檔數，或改用零股 <code>unit=1</code>（檔數多、資金小時建議使用零股，見下方「目標權重輪動」）。</li>
+<li><code>capital × weight</code> 買不起一個交易單位（台股以張計為 1000 股）時，<code>floor</code> 會把口數取整為 0；所有口數都為 0 時會出現 <code>RuntimeError: make_daily: 每日損益全為 0</code>。此訊息提到版本相容性，但在這種情況下原因是資金不足。沒有填 <code>capital</code> 時也會出現同樣的訊息。處理方式：提高 <code>capital</code>、減少檔數，或改用零股 <code>unit=1</code>（檔數多、資金小時建議使用零股，見下方「目標權重輪動」）。</li>
 </ul>
 <h2 id="台指期雙均線多空反手">台指期雙均線多空反手</h2>
 <p>台指期 30 分 K 的雙均線策略，多空反手並在結算日強制出場。</p>
@@ -3187,7 +3187,7 @@
 <li>報表只看 <code>rp.report['Strategy']</code>，這一欄是組合的績效。</li>
 </ul>
 <h3 id="零股與整股">零股與整股</h3>
-<p><code>unit=1</code> 表示以股計價，也就是零股。小資金做多檔輪動時，實際交易本來就是買零股。以下是另一組設定（capital 100 萬、20 檔、<code>W=1/20</code>）的執行對照：</p>
+<p><code>unit=1</code> 表示以股計價，也就是零股。小資金做多檔輪動時，實際交易本來就是買零股。以 capital 100 萬、20 檔、<code>W=1/20</code> 為例：</p>
 <table>
 <thead>
 <tr>
@@ -3198,11 +3198,11 @@
 <tbody>
 <tr>
 <td><code>unit=1</code>（零股）</td>
-<td>正常執行。單筆進場中位數 53,031 元（≈ capital/20）、股數中位數 1560 股、最小 120 股</td>
+<td>正常執行，單筆進場金額約為 capital 的 1/20（5 萬元）</td>
 </tr>
 <tr>
 <td><code>lot_size='inf,0,floor,1000'</code>（整股）</td>
-<td>全期只成交 2 筆，無法產生報表</td>
+<td>口數幾乎都取整為 0，無法產生報表</td>
 </tr>
 </tbody>
 </table>
@@ -3313,7 +3313,7 @@
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="n">core</span> <span class="o">=</span> <span class="n">MaCross</span><span class="p">()</span>
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="n">core</span><span class="o">.</span><span class="n">n_fast</span><span class="p">,</span> <span class="n">core</span><span class="o">.</span><span class="n">n_slow</span> <span class="o">=</span> <span class="n">n_fast</span><span class="p">,</span> <span class="n">n_slow</span>      <span class="c1"># 覆寫 on_init 設的 self.xxx</span>
 </span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="n">core</span><span class="o">.</span><span class="n">feed_data</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;DateTime&#39;</span><span class="p">,</span><span class="s1">&#39;開盤價&#39;</span><span class="p">,</span><span class="s1">&#39;最高價&#39;</span><span class="p">,</span><span class="s1">&#39;最低價&#39;</span><span class="p">,</span><span class="s1">&#39;收盤價&#39;</span><span class="p">,</span><span class="s1">&#39;成交量&#39;</span><span class="p">])</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="k">return</span> <span class="n">bt</span><span class="o">.</span><span class="n">generate_report</span><span class="p">({</span><span class="n">cfg</span><span class="p">:</span> <span class="n">core</span><span class="p">},</span> <span class="n">capital</span><span class="o">=</span><span class="mi">1_000_000</span><span class="p">)</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="k">return</span> <span class="n">bt</span><span class="o">.</span><span class="n">generate_report</span><span class="p">({</span><span class="n">cfg</span><span class="p">:</span> <span class="n">core</span><span class="p">})</span>
 </span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
 </span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="n">best</span> <span class="o">=</span> <span class="n">bt</span><span class="o">.</span><span class="n">Tools</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">opt</span><span class="p">,</span> <span class="p">{</span><span class="s1">&#39;n_fast&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="s1">&#39;n_slow&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">10</span><span class="p">]},</span> <span class="n">times</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
 </span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="n">rp_best</span> <span class="o">=</span> <span class="n">opt</span><span class="p">(</span><span class="o">**</span><span class="n">best</span><span class="p">)</span>

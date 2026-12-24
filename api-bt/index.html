@@ -2636,7 +2636,7 @@
 </tr>
 <tr>
 <td><code>match_uid</code></td>
-<td>要平掉的持倉 <code>uid</code>；預設為新倉</td>
+<td>委託的群組：同一個 <code>match_uid</code> 有一張成交，其餘取消（OCO）。填持倉 <code>uid</code> 時優先平掉該筆持倉，也可填自訂名稱（例如 <code>'g1'</code>）</td>
 </tr>
 </tbody>
 </table>
@@ -2677,8 +2677,8 @@
 <td>技術指標（<code>ema</code>、<code>rsi</code>、<code>macd</code>、<code>atr</code>…共 25 個）</td>
 </tr>
 <tr>
-<td><code>self.char</code> / <code>self.char1</code></td>
-<td>要畫在報告 K 線主圖／副圖的值</td>
+<td><code>self.char</code> / <code>self.char1</code> / <code>self.char2</code></td>
+<td>要畫在 K 線主圖／副圖／第二個副圖的值；<code>self.char2</code> 只顯示在 <code>core.show_monitor()</code></td>
 </tr>
 <tr>
 <td><code>self.tick_map</code></td>
@@ -2746,7 +2746,7 @@
 </table>
 <hr />
 <h2 id="generate_report">generate_report</h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">rp</span> <span class="o">=</span> <span class="n">api</span><span class="o">.</span><span class="n">bt</span><span class="o">.</span><span class="n">generate_report</span><span class="p">(</span><span class="n">core_dic</span><span class="p">,</span> <span class="n">margin_call</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">capital</span><span class="o">=</span><span class="mi">1000000</span><span class="p">,</span> <span class="n">benchmark</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">rp</span> <span class="o">=</span> <span class="n">api</span><span class="o">.</span><span class="n">bt</span><span class="o">.</span><span class="n">generate_report</span><span class="p">(</span><span class="n">core_dic</span><span class="p">,</span> <span class="n">margin_call</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">capital</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">benchmark</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">net_cost</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -2769,13 +2769,18 @@
 </tr>
 <tr>
 <td><code>capital</code></td>
-<td>起始資金（比例下單時生效）</td>
-<td><code>1000000</code></td>
+<td>起始資金。比例下單時必填，用來換算口數；填了之後 <code>invest</code> 至少是這個金額</td>
+<td><code>0</code></td>
 </tr>
 <tr>
 <td><code>benchmark</code></td>
 <td>基準的每日收盤價（<code>dict</code> / <code>Series</code>）</td>
 <td><code>None</code></td>
+</tr>
+<tr>
+<td><code>net_cost</code></td>
+<td><code>True</code> 時，同一檔在同一時間、同一價格一出一進的重疊數量不收成本，用於全部出場再進場的調倉</td>
+<td><code>False</code></td>
 </tr>
 </tbody>
 </table>
@@ -2852,7 +2857,7 @@
 </tbody>
 </table>
 <p>詳細說明：<a href="../backtest-data/">資料與週期</a>、<a href="../backtest-tools/">技術指標與參數最佳化</a></p>
-<p class="sw-verified">最後驗證：2026-10-30</p>
+<p class="sw-verified">最後驗證：2026-12-24</p>
 
 
 

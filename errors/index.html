@@ -2390,8 +2390,8 @@
 </tr>
 <tr>
 <td><code>RuntimeError: make_daily: 每日損益全為 0，無法產生報表。…常見原因是 pandas / numpy 版本不相容…</code></td>
-<td>資金不足以買進一個交易單位時部位為 0，每日損益全為 0，產生此訊息</td>
-<td>提高 <code>capital</code>、減少檔數，或改用單價較低的標的。台股一張為 1000 股。見 <a href="../backtest-report/">商品設定與績效報告</a></td>
+<td>比例下單沒有填 <code>capital</code>，或資金不足以買進一個交易單位時，部位為 0，每日損益全為 0，產生此訊息</td>
+<td>填入 <code>capital</code>；已填時提高 <code>capital</code>、減少檔數，或改用單價較低的標的。台股一張為 1000 股。見 <a href="../backtest-report/">商品設定與績效報告</a></td>
 </tr>
 <tr>
 <td><code>AttributeError: 'generate_report' object has no attribute 'trade'</code></td>

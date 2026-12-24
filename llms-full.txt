@@ -1,22 +1,22 @@
 # llms-full.txt 導覽（給 AI：先讀這段，不要整份讀）
 
-這份檔 ＝ llms.txt 索引 ＋ 33 篇文件全文，共 8162 行。
+這份檔 ＝ llms.txt 索引 ＋ 33 篇文件全文，共 8243 行。
 - 用行號跳讀（例如讀第 N 行起的 M 行），或搜尋 `<!-- source: docs/檔名.md -->` 找到該篇開頭。
 - 文中所有 `docs/xxx.md` 連結，都對應本檔裡 `<!-- source: docs/xxx.md -->` 那一段；沒有 docs/ 資料夾也找得到。
 
-- **寫程式之前先讀**：AI 工作守則（`docs/agent-playbook.md`）第 8113–8163 行
-- **要寫回測先讀，找用得上的寫法**：策略範例（`docs/recipes.md`）第 6263–6872 行
+- **寫程式之前先讀**：AI 工作守則（`docs/agent-playbook.md`）第 8194–8244 行
+- **要寫回測先讀，找用得上的寫法**：策略範例（`docs/recipes.md`）第 6343–6952 行
 - **MSMP 台美股所有表與欄名**：MSMP 資料表與欄位（`docs/msmp-tables.md`）第 4197–4412 行
 
 策略範例各節：
-- 第 6271 行：共用前置
-- 第 6314 行：單檔技術指標策略
-- 第 6364 行：多檔組合（共用資金池）
-- 第 6414 行：台指期雙均線多空反手
-- 第 6503 行：目標權重輪動
-- 第 6623 行：訊號驗證（IC 與分組單調性）
-- 第 6693 行：參數最佳化
-- 第 6745 行：多因子輪動（分步寫法）
+- 第 6351 行：共用前置
+- 第 6394 行：單檔技術指標策略
+- 第 6444 行：多檔組合（共用資金池）
+- 第 6494 行：台指期雙均線多空反手
+- 第 6583 行：目標權重輪動
+- 第 6703 行：訊號驗證（IC 與分組單調性）
+- 第 6773 行：參數最佳化
+- 第 6825 行：多因子輪動（分步寫法）
 
 ## 行號目錄
 
@@ -40,21 +40,21 @@
 | 4414–4599 | `docs/usmsmp.md` | 美股矩陣資料 USMSMP |
 | 4601–4772 | `docs/data-history.md` | 資料期間與頻率 |
 | 4774–4955 | `docs/backtest.md` | 回測概覽 |
-| 4957–5258 | `docs/backtest-strategy.md` | 撰寫策略 |
-| 5260–5456 | `docs/backtest-order.md` | 下單與成交 |
-| 5458–5691 | `docs/backtest-data.md` | 資料與週期 |
-| 5693–6125 | `docs/backtest-report.md` | 商品設定與績效報告 |
-| 6127–6261 | `docs/backtest-tools.md` | 技術指標與參數最佳化 |
-| 6263–6872 | `docs/recipes.md` | 策略範例 |
-| 6874–6969 | `docs/api-login.md` | snowyowl 與 api |
-| 6971–7055 | `docs/api-data.md` | api.Data／api.USData |
-| 7057–7188 | `docs/api-msmp.md` | api.MSMP／api.USMSMP |
-| 7190–7348 | `docs/api-bt.md` | api.bt |
-| 7350–7389 | `docs/errors.md` | 錯誤訊息 |
-| 7391–7607 | `docs/how-to-ask.md` | 提問技巧 |
-| 7609–7912 | `docs/how-to-plan.md` | 規劃研究流程 |
-| 7914–8111 | `docs/case-study-backtest.md` | 回測提問範例 |
-| 8113–8163 | `docs/agent-playbook.md` | AI 工作守則 |
+| 4957–5264 | `docs/backtest-strategy.md` | 撰寫策略 |
+| 5266–5494 | `docs/backtest-order.md` | 下單與成交 |
+| 5496–5729 | `docs/backtest-data.md` | 資料與週期 |
+| 5731–6205 | `docs/backtest-report.md` | 商品設定與績效報告 |
+| 6207–6341 | `docs/backtest-tools.md` | 技術指標與參數最佳化 |
+| 6343–6952 | `docs/recipes.md` | 策略範例 |
+| 6954–7049 | `docs/api-login.md` | snowyowl 與 api |
+| 7051–7135 | `docs/api-data.md` | api.Data／api.USData |
+| 7137–7268 | `docs/api-msmp.md` | api.MSMP／api.USMSMP |
+| 7270–7429 | `docs/api-bt.md` | api.bt |
+| 7431–7470 | `docs/errors.md` | 錯誤訊息 |
+| 7472–7688 | `docs/how-to-ask.md` | 提問技巧 |
+| 7690–7993 | `docs/how-to-plan.md` | 規劃研究流程 |
+| 7995–8192 | `docs/case-study-backtest.md` | 回測提問範例 |
+| 8194–8244 | `docs/agent-playbook.md` | AI 工作守則 |
 
 ====================================================================================================
 
@@ -96,9 +96,9 @@
 
 - [回測概覽](docs/backtest.md): `api.bt` 的 `Core`、`config`、`generate_report`、`Tools`；單檔與多檔範例
 - [撰寫策略](docs/backtest-strategy.md): 策略骨架、事件方法與一根 K 棒內的執行順序、`row` 欄位、`Position`／`Order`、狀態屬性、`self.stats`、`self.char` 繪圖
-- [下單與成交](docs/backtest-order.md): `Condition.Global` 參數、五種 `PriceType`、成交價規則（12 個案例）、停損停利方法、`tick_map` 與期貨設定
+- [下單與成交](docs/backtest-order.md): `Condition.Global` 參數、二擇一委託（OCO）、五種 `PriceType`、成交價規則（12 個案例）、停損停利方法、`tick_map` 與期貨設定
 - [資料與週期](docs/backtest-data.md): `feed_data`、`set_tick_period`、聚合週期 `freq`、`get_fut_ohlc`、時序檢查
-- [商品設定與績效報告](docs/backtest-report.md): `config` 參數（`fee`、`tax_long`／`tax_short`、`unit`、`margin`）、`generate_report`（`capital` 用於比例下單）、報表內容與 28 項 KPI、`rp.dashboard()`、`rp.save()`
+- [商品設定與績效報告](docs/backtest-report.md): `config` 參數（`fee`、`tax_long`／`tax_short`、`unit`、`margin`）、`generate_report`（比例下單必填 `capital`、`net_cost` 調倉成本互抵）、報表內容與 28 項 KPI、`rp.dashboard()`、`rp.save()`
 - [技術指標與參數最佳化](docs/backtest-tools.md): `self.Ind` 的 25 個指標、`bt.Tools.optimize` 以 `CalmarRatio` 評分並回傳最佳參數
 - [策略範例](docs/recipes.md): 實際執行過的完整範例：單檔技術指標、多檔組合、台指期多空、目標權重輪動、IC 訊號驗證、參數最佳化、多因子輪動
 
@@ -4806,7 +4806,7 @@ print(inspect.signature(api.bt.generate_report))
 
 ```text title="輸出"
 (name: str = 'strategy', symbol: str = 'symbol', tax_long: float = 0, tax_short: float = 0, daytrade_discount: float = 1, fee: float = 0, unit: int = 1, margin_long: float = 1, margin_short: float = 1, lot_size: str = 'inf,0,floor,1') -> None
-(core_dic: dict, margin_call: float = 0, capital=1000000, benchmark=None)
+(core_dic: dict, margin_call: float = 0, capital=0, benchmark=None, net_cost=False)
 ```
 
 !!! note
@@ -4869,7 +4869,7 @@ core.feed_data(df, ['DateTime', '開盤價', '最高價', '最低價', '收盤�
 cfg = bt.config(name='MA20_60_2330', symbol=SYM,
                 fee=0.001425, tax_long=0, tax_short=0.003, unit=1)   # 個股稅率（ETF 用 0.001）
 bench = df.set_index('DateTime')['收盤價']                           # buy&hold 對照
-rp = bt.generate_report({cfg: core}, capital=1_000_000, benchmark=bench)
+rp = bt.generate_report({cfg: core}, benchmark=bench)
 rp.dashboard(path='dashboard_ma.html', view='web')      # ★ 腳本裡要給 path；'web' = 存檔並開瀏覽器
 ```
 
@@ -4903,7 +4903,7 @@ KPI 的定義見 [商品設定與績效報告](backtest-report.md)。
 
 `Core` 一次處理一個商品。回測多檔組合時，每檔各建立一個策略實例，再把 `{config: core}` 字典一起交給 `generate_report()`，在報告中合併成組合。
 
-要讓多檔共用一份資金，下單數量填 0～1 的比例（投入當下資金的比例），`capital` 才會生效；數量填 1 以上的固定數量時，`capital` 不參與計算。
+要讓多檔共用一份資金，下單數量填 0～1 的比例（投入當下資金的比例），並以 `capital` 填入起始資金；數量填 1 以上的固定數量時，`capital` 不影響數量，只作為報酬率的本金。
 
 ```python
 core_dic = {}
@@ -4926,7 +4926,7 @@ print(rp.report['Strategy'])
 
 ### 進場比例與資金
 
-比例下單時，每筆進場的資金 ＝ 起始資金 ＋ 進場時間之前已實現的損益，不扣除未平倉部位占用的資金。多檔同時持有時，每檔都以同一份資金計算口數，比例 × 同時持有檔數大於 1 時，總部位會超過資金。比例取 `1/檔數`，總部位不會超過資金。
+比例下單時，每筆進場的資金 ＝ 起始資金 ＋ 到進場時間為止已實現的損益，不扣除未平倉部位占用的資金。多檔同時持有時，每檔都以同一份資金計算口數，比例 × 同時持有檔數大於 1 時，總部位會超過資金。比例取 `1/檔數`，總部位維持在資金的範圍內。
 
 資金 × 比例不足以買進一個單位（例如以張計時的一張台股）時，該筆口數依 `lot_size` 的 `floor` 取整為 0。詳細的計算方式見 [商品設定與績效報告](backtest-report.md)。
 
@@ -4934,7 +4934,7 @@ print(rp.report['Strategy'])
 
 | 錯誤訊息 | 原因 | 處理方式 |
 |---|---|---|
-| `RuntimeError: make_daily: 每日損益全為 0，無法產生報表。`<br>`常見原因是 pandas / numpy 版本不相容導致索引對不起來，...` | 所有交易的口數都是 0。最常見的情況是比例下單時，資金 × 比例買不起一張（台股一張 1000 股），口數取整為 0 | 提高 `capital`、減少檔數，或改用 `unit=1` 以股計 |
+| `RuntimeError: make_daily: 每日損益全為 0，無法產生報表。`<br>`常見原因是 pandas / numpy 版本不相容導致索引對不起來，...` | 所有交易的口數都是 0。最常見的情況是比例下單時沒有填 `capital`，或資金 × 比例買不起一張（台股一張 1000 股），口數取整為 0 | 填入 `capital`；已填時提高 `capital`、減少檔數，或改用 `unit=1` 以股計 |
 
 ## 本章內容
 
@@ -4958,7 +4958,7 @@ print(rp.report['Strategy'])
 
 # 撰寫策略
 
-> 以 2026-08-21 實際執行結果為準
+> 以 2026-12-24 實際執行結果為準
 
 策略是繼承 `api.bt.Core` 的類別。引擎逐根 K 棒呼叫策略的事件方法（`on_bar` 等），策略在事件中讀取行情與持倉、送出委託，引擎負責撮合與記帳。
 事件的執行順序決定委託何時成交，撰寫策略前建議先了解本頁的執行順序。
@@ -5074,7 +5074,7 @@ on_bar(index=0)
 
 ```text
 ['DateTime', 'Open', 'High', 'Low', 'Close', 'Volume', 'mysig',
- 'time', 'ts', 'char', 'char1', 'index']
+ 'time', 'ts', 'char', 'char1', 'char2', 'index']
 ```
 
 | key | 說明 |
@@ -5084,7 +5084,7 @@ on_bar(index=0)
 | `index` | K 棒序號，從 0 開始，等同在 `row_list` 中的位置 |
 | `ts` | `DateTime` 的 epoch 秒（`float`） |
 | `time` | 14 碼字串 `'YYYYMMDDHHMMSS'` |
-| `char`／`char1` | 主圖／副圖指標的 `dict`，等同 `self.char`／`self.char1` |
+| `char`／`char1`／`char2` | 主圖／副圖／第二個副圖指標的 `dict`，等同 `self.char`／`self.char1`／`self.char2` |
 | `Settlement` | 該筆所屬的結算日。`feed_tick_df()` 且 `need_settlement=True` 時才有；`feed_data()` 要以 `columns=['Settlement']` 帶入 |
 | 自訂欄位 | 以 `columns=[...]` 指定帶入，保留原本的欄名（例如外部算好的訊號欄） |
 
@@ -5093,7 +5093,7 @@ on_bar(index=0)
 `feed_tick_df()` 的 key 順序為：
 
 ```text
-['time','Open','High','Low','Close','Volume', <columns>, 'DateTime','Settlement','index','ts','char','char1']
+['time','Open','High','Low','Close','Volume', <columns>, 'DateTime','Settlement','char','char1','char2','index','ts']
 ```
 
 判斷當根是否為結算日：`row['DateTime'] == row['Settlement']`。
@@ -5115,7 +5115,7 @@ on_bar(index=0)
 | `rule` | 造成進場的規則名稱 |
 | `unrealized_pnl` | 當前未實現損益 |
 | `current_qty` | 當前剩餘數量（部分平倉後小於 `entry_qty`） |
-| `uid` | 這筆持倉的唯一識別碼，出場單以 `match_uid=P.uid` 綁定 |
+| `uid` | 這筆持倉的唯一識別碼，出場單以 `match_uid=P.uid` 綁定；綁定同一個 `uid` 的委託為二擇一 |
 
 ### Order
 
@@ -5136,7 +5136,7 @@ on_bar(index=0)
 | `self.row_list` | 所有已收盤 K 棒的 `dict` 串列，`row_list[-1]` 為當根 |
 | `self.row` | 當根 K 棒的 `dict`，等於 `row_list[-1]` |
 | `self.stats` | 依規則名稱累計的統計，見下方「self.stats」 |
-| `self.char`／`self.char1` | 主圖／副圖指標，見下方「繪圖指標」 |
+| `self.char`／`self.char1`／`self.char2` | 主圖／副圖／第二個副圖指標，見下方「繪圖指標」 |
 | `self.tick_map` | 最小跳動單位表 `[(價格上限, tick), ...]`。預設為股票規格 `[(10,0.01),(50,0.05),(100,0.1),(500,0.5),(1000,1.0),(inf,5.0)]`；台指期在 `on_init` 設為 `[(np.inf, 1)]` |
 | `self.PriceType` | 委託型別常數，見 [下單與成交](backtest-order.md) |
 | `self.Condition` | 下單與停損停利的入口，見 [下單與成交](backtest-order.md) |
@@ -5145,7 +5145,7 @@ on_bar(index=0)
 
 !!! note "保留屬性"
     上表的屬性由框架維護，例如 `self.row` 每根 K 棒都會被換成當根資料，存入的其他內容不會保留。
-    自訂狀態請使用其他名稱（例如 `self.my_feat`），不要覆寫 `row`、`row_list`、`char`、`positions`、`orders`、`global_qty`、`stats`、`Condition`、`PriceType`、`Ind`。
+    自訂狀態請使用其他名稱（例如 `self.my_feat`），不要覆寫 `row`、`row_list`、`char`、`char1`、`char2`、`positions`、`orders`、`global_qty`、`stats`、`Condition`、`PriceType`、`Ind`。
 
 比例下單（數量填 0～1）時，沖銷後的持倉可能留下約 1e-17 的浮點殘量，框架以 1e-9 的容差處理。自行比較口數時，同樣以容差判斷，不要直接用 `== 0`。
 
@@ -5200,13 +5200,19 @@ on_position 觸發 2 次: [(1, 'bk', 2, 2), (1, 'bk', 1, 2)]
 
 ### 自訂出場單與內建停損停利
 
-出場單不帶 `match_uid` 時，會依序沖銷現有持倉。策略同時使用 `set_STL` 等內建停損停利或反手時，自訂的平倉單（例如數量 `-self.global_qty`）要等下一根才撮合；若持倉在這之前已被停損或反手平掉，這張單仍會成交，並反向開出一筆新倉（`rp.trade_detail` 的 `entry_rule` 會是這張出場單的規則名稱）。
+出場單不帶 `match_uid` 時，從最新的持倉開始沖銷。策略同時使用 `set_STL` 等內建停損停利或反手時，自訂的平倉單（例如數量 `-self.global_qty`）要等下一根才撮合；若持倉在這之前已被停損或反手平掉，這張單仍會成交，並反向開出一筆新倉（`rp.trade_detail` 的 `entry_rule` 會是這張出場單的規則名稱）。
 
 這種情況下，自訂平倉單在 `on_position` 中以 `match_uid=P.uid` 綁定個別持倉；持倉不存在時，框架會自動撤銷綁定的委託。寫法見 [下單與成交](backtest-order.md)。
 
-## 繪圖指標 self.char／self.char1
+## 繪圖指標 self.char／self.char1／self.char2
 
-寫進 `self.char`／`self.char1` 的數值會畫在 `core.show_monitor()` 與 `rp.dashboard()` 個股分析頁的 K 線上：`self.char` 疊在主圖，`self.char1` 畫在副圖；名稱含 `hist` 的指標畫成柱狀。
+寫進這三個屬性的數值會畫在 K 線圖上，名稱含 `hist` 的指標畫成柱狀。沒有寫入的副圖不顯示。
+
+| 屬性 | 位置 | `core.show_monitor()` | `rp.dashboard()` 個股分析頁 |
+|---|---|---|---|
+| `self.char` | 疊在主圖 | 顯示 | 顯示 |
+| `self.char1` | 副圖 | 顯示 | 顯示 |
+| `self.char2` | 第二個副圖 | 顯示 | 不顯示 |
 
 ```python
 self.char['fast'] = fast[-1]      # 主圖
@@ -5261,7 +5267,7 @@ self.char['slow'] = slow[-1]
 
 # 下單與成交
 
-> 以 2026-08-21 實際執行結果為準
+> 以 2026-12-24 實際執行結果為準
 
 策略的下單都經由 `self.Condition`：`Global()` 描述在什麼條件下送出什麼委託，`set_STL()` 等四個方法設定停損停利。
 委託的掛單、更新、取消與撮合由引擎處理，成交價依委託型別與下一根 K 棒的開高低收決定。
@@ -5285,7 +5291,7 @@ self.Condition.Global(triggered, add_qty, trade_price, trade_type,
 | `trade_type` | `PriceType` | — | 委託型別，見下方「委託型別 PriceType」 |
 | `cancel_triggered` | `bool` | — | `True` 時取消此委託（依 `rule`／`match_uid` 找到委託）。不需要時傳 `None` 或 `False` |
 | `rule` | `str` | — | 規則名稱。用來識別委託、對應 `Position.rule`，也是 `set_STL()` 等方法比對的依據 |
-| `match_uid` | `str` | `''` | 要平掉的持倉 `uid`。`''` 表示不綁定持倉：建立新倉，有反向部位時依序沖銷 |
+| `match_uid` | `str` | `''` | 委託的群組。同一個 `match_uid` 的委託有一張成交時，其餘未成交的委託立即取消（OCO，二擇一）。填持倉的 `uid`：成交時優先沖銷該筆持倉；填自訂名稱（例如 `'g1'`）：把幾張委託設為同一組；`''`：不分組，有反向部位時從最新的持倉開始沖銷 |
 
 同一組 `(rule, match_uid)` 重複呼叫 `Global()` 會更新既有的委託，不會再送出一張新委託。要同時掛兩張不同的委託，使用不同的 `rule`。
 
@@ -5306,7 +5312,7 @@ self.Condition.Global(long and self.global_qty < 1,
 
 ### 綁定特定持倉出場
 
-有多筆持倉時，不帶 `match_uid` 的出場單會依序沖銷，各筆持倉無法分別出場。要讓每筆持倉獨立出場，在 `on_position` 中以 `P.uid` 綁定：
+有多筆持倉時，不帶 `match_uid` 的出場單從最新的持倉開始沖銷，各筆持倉無法分別出場。要讓每筆持倉獨立出場，在 `on_position` 中以 `P.uid` 綁定：
 
 ```python
 def on_position(self, P):
@@ -5316,6 +5322,35 @@ def on_position(self, P):
 ```
 
 綁定的持倉已經平倉時，框架會自動撤銷這張委託。策略同時使用內建停損停利或反手時，自訂的平倉單以這種方式綁定，避免持倉已被平掉後又成交而反向建倉，見 [撰寫策略](backtest-strategy.md)。
+
+### 二擇一委託（OCO）
+
+幾張委託填同一個 `match_uid` 時，其中一張成交，其餘立即取消。進場與出場都適用。
+
+突破買進、跌破放空，只成交先觸發的一邊：
+
+```python
+def on_bar(self, row):
+    if row['index'] == 0:
+        self.Condition.Global(True,  1, 105, self.PriceType.stop_rod, None, 'bk', 'g1')
+        self.Condition.Global(True, -1,  95, self.PriceType.stop_rod, None, 'sk', 'g1')
+```
+
+第 1 根最高 106 時 `bk` 以 105 成交，`sk` 同時取消；第 2 根跌到 90 也不會再成交。兩張委託不設 `match_uid` 時，第 2 根的 `sk` 會以 95 成交並平掉多單。
+
+分批停利的委託綁定同一筆持倉時，第一張成交後其餘委託也會取消，在 `on_position` 中重新送出剩下的委託：
+
+```python
+def on_position(self, P):                 # 進場 2 口後觸發一次，平掉 1 口後再觸發一次
+    if P.rule != 'bk':
+        return
+    if P.current_qty == 2:
+        self.Condition.Global(True, -1, P.entry_price + 4, self.PriceType.limit_rod, None, 'tp1', P.uid)
+    self.Condition.Global(True, -1, P.entry_price + 8, self.PriceType.limit_rod, None, 'tp2', P.uid)
+```
+
+!!! note "群組名稱"
+    持倉的 `uid` 是五位數字，自訂的群組名稱使用英文開頭的文字（例如 `'g1'`），避免與 `uid` 相同。
 
 ## 委託型別 PriceType
 
@@ -5354,6 +5389,7 @@ def on_position(self, P):
 
 - 限價單（`limit_*`）：開盤價已優於限價時，以開盤價成交；否則盤中觸及限價時，以限價成交。
 - 觸價單（`stop_rod`）：開盤價已越過觸價時，以開盤價成交；否則盤中穿越觸價時，以觸價成交。
+- 同一根 K 棒有多張委託可以成交時，依前一根 `on_bar` 中呼叫 `Global()`（包含 `set_STL()` 等方法）的順序撮合。
 
 !!! note "跳空時的停損價"
     `stop_rod` 遇到跳空越過觸價時以開盤價成交，模擬實際交易的滑價。以 `stop_rod` 停損時，大幅跳空的 K 棒會以開盤價出場，虧損可能大於設定的停損幅度。
@@ -5380,6 +5416,7 @@ def on_position(self, P):
 
 - `name` 與進場時 `Global()` 的 `rule` 相同，停損停利會套用到該規則建立的持倉。
 - 這四個方法依當前持倉重算出場價並更新出場委託，要在 `on_bar` 中每根 K 棒無條件呼叫一次，不放在 `if` 內；沒有呼叫的 K 棒，出場價不會更新。
+- 同一筆持倉的停損與停利是二擇一：一張成交，其餘取消。同一根 K 棒同時碰到停損價與停利價時，先呼叫的方法先成交；要以較保守的方式評估，先呼叫 `set_STL()`。
 
 ```python
 self.Condition.Global(con1, 1, 0, self.PriceType.market_ioc, None, 'long')
@@ -5436,10 +5473,11 @@ def on_init(self):
 | 多空反手（一張委託同時平舊倉、開新倉） | `Global(long and self.global_qty < 1, -self.global_qty + qty, 0, PriceType.market_ioc, short, 'long')` |
 | 多空反手（拆成兩張委託） | 先 `Global(True, -self.global_qty, 0, PriceType.market_ioc, None, 'net')` 平舊倉，再 `Global(True, ±qty, 0, PriceType.market_ioc, None, 'bk'/'sk')` 開新倉。損益與一張的寫法相同；一張的寫法會把舊倉的 `exit_rule` 標為新倉的規則名稱，拆成兩張則各規則的績效分開記錄。見 [策略範例](recipes.md) |
 | 加碼（不論現有部位再加 1 口） | `Global(sig, 1, 0, PriceType.market_ioc, None, 'add')` |
-| 以資金的 30% 進場 | `Global(sig, 0.3, ...)`，並在 `config()` 設定 `lot_size` |
+| 以資金的 30% 進場 | `Global(sig, 0.3, ...)`，`generate_report()` 填入 `capital`，並在 `config()` 設定 `lot_size` |
 | 低接（限價買在現價下方） | `Global(sig, 1, row['Close'] * 0.99, PriceType.limit_rod, None, 'bk')` |
 | 突破買進（觸價單） | `Global(sig, 1, self.H, PriceType.stop_rod, None, 'bk')` |
 | 每筆持倉獨立出場 | 在 `on_position` 中使用 `match_uid=P.uid` |
+| 突破買進、跌破放空，只成交一邊 | 兩張 `stop_rod` 委託填同一個 `match_uid`（例如 `'g1'`） |
 | 條件不成立時撤單 | `Global(..., cancel_triggered=撤單條件, ...)` |
 | 結算日強制平倉 | `Global(row['DateTime'] == row['Settlement'], -self.global_qty, row['Close'], PriceType.compel_now, False, '結算')` |
 | 收盤前平倉（不留倉） | 判斷 `row['DateTime'].strftime('%H%M') == '1345'`，再用 `market_ioc` 或 `compel_now` 平倉 |
@@ -5694,7 +5732,7 @@ def daily_bars(api, symbol):
 
 # 商品設定與績效報告
 
-> 以 2026-08-21 實際執行結果為準
+> 以 2026-12-24 實際執行結果為準
 
 `api.bt.config()` 設定商品的交易成本、合約乘數與保證金，`api.bt.generate_report()` 依這些設定把跑完的策略彙整成績效報告，包含 KPI 摘要、每日績效、交易明細與互動式儀表板。
 
@@ -5774,7 +5812,7 @@ cfg = bt.config(name='pct_TXF', symbol='TXF', tax_short=0.00002, fee=20, unit=20
 ### 語法
 
 ```python
-api.bt.generate_report(core_dic, margin_call=0, capital=1000000, benchmark=None)
+api.bt.generate_report(core_dic, margin_call=0, capital=0, benchmark=None, net_cost=False)
 ```
 
 ### 參數
@@ -5783,8 +5821,9 @@ api.bt.generate_report(core_dic, margin_call=0, capital=1000000, benchmark=None)
 |---|---|---|---|
 | `core_dic` | `dict` | — | 必填。`{config: core}` 字典，`core` 須已跑完整段資料。可放多組一起比較 |
 | `margin_call` | `float` | `0` | 維持水位：帳戶淨值（`invest` ＋ 累計損益）至少要維持在收盤持倉成本的幾成，低於時補錢到水位，補的錢計入 `rp.daily` 的 `invest` 與 `rp.report` 的 `Invest`。`0`：淨值不能低於 0（現股做多不會觸發，期貨浮動虧損超過保證金才補）；`0.5`：淨值跌到持倉成本的一半時補回一半；`1`：任何浮動虧損都立刻補。`True`／`False` 等於 `1`／`0` |
-| `capital` | `int` | `1000000` | 起始資金。只在比例下單（數量填 0～1）時生效；固定數量下單時不參與計算，見下方「部位大小與 capital」 |
+| `capital` | `int` | `0` | 起始資金。比例下單（數量填 0～1）時必填，用來換算口數；填了之後 `invest` 至少是這個金額，未投入的現金也算本金。`0`：`invest` 只計入實際需要投入的金額。見下方「部位大小與 capital」 |
 | `benchmark` | `dict`／`pd.Series` | `None` | 基準指數的每日收盤價，index 為日期。提供後 `rp.report` 多一欄 `benchmark`，做買進持有比較 |
+| `net_cost` | `bool` | `False` | 是否互抵同時進出的成本。`True`：同一檔在同一時間、以同一價格一出一進時，重疊的數量不收手續費與稅，用於「先全部出場、再依新權重進場」的調倉寫法，見下方「調倉時的成本」 |
 
 ### 回傳
 
@@ -5805,7 +5844,7 @@ print(rp.core['pct_TXF'].report)    # 只看單一策略
 
 ## 部位大小與 capital
 
-`Condition.Global()` 的數量（`add_qty`）依數值大小有兩種意義：填 0～1 的小數為比例下單，代表投入當下資金的比例，`capital` 生效；填大於等於 1 的數為固定數量，單位由 `config.unit` 決定（`unit=1` 為股數、`unit=1000` 為張數），`capital` 不參與計算。
+`Condition.Global()` 的數量（`add_qty`）依數值大小有兩種意義：填 0～1 的小數為比例下單，代表投入當下資金的比例，口數由 `capital` 換算；填大於等於 1 的數為固定數量，單位由 `config.unit` 決定（`unit=1` 為股數、`unit=1000` 為張數），`capital` 不影響數量，只影響報酬率的分母。
 
 ### 比例下單
 
@@ -5816,32 +5855,48 @@ self.Condition.Global(True, 0.2, 0, self.PriceType.market_ioc, None, 'bk')
 
 每筆進場時依當下的資金換算口數：
 
-- 進場時的資金 ＝ 起始資金 ＋ 進場時間之前已實現的損益
+- 進場時的資金 ＝ 起始資金（`capital`）＋ 到進場時間為止已實現的損益，同一時間出場的損益也計入
 - 口數 ＝ 資金 × 比例 ÷ 每口所需資金（`margin`），再依 `lot_size` 取整，並限制在最小與最大口數之間
 
-`capital` 只累加已實現損益，不扣除未平倉部位佔用的資金。多檔同時進場時，每檔都以同一份資金計算口數，比例 × 同時持有檔數大於 1 時，總部位會超過資金。多檔輪動時比例取 `1/檔數`，總部位不會超過資金：
+`capital` 只累加已實現損益，不扣除未平倉部位佔用的資金。多檔同時進場時，每檔都以同一份資金計算口數，比例 × 同時持有檔數大於 1 時，總部位會超過資金。多檔輪動時比例取 `1/檔數`，讓總部位維持在資金的範圍內：
 
 ```python
 N = len(SYMS)
 self.Condition.Global(True, 1 / N, 0, self.PriceType.market_ioc, None, 'bk')
 ```
 
-以 3 檔、`capital=10,000,000`、比例 `1/3`（`unit=1000`）回測的結果：
+以 2330、2317、2454、1301、2882 五檔的 MA5／MA20 交叉策略、`capital=10_000_000`、比例 `1/5`（`unit=1000`）回測的結果（2026-12-24 執行，資料為最近 500 個交易日的還原日 K）：
 
 | 項目 | 數值 |
 |---|---|
-| 交易筆數 | 164（其中 2 筆口數取整為 0） |
-| 單筆進場金額中位數 | 2,700,843 |
-| 單筆進場金額最大值 | 3,259,638 |
-| `MaxPosition` | 8,563,185（小於 `capital`） |
+| 交易筆數 | 85（其中 6 筆口數取整為 0） |
+| 單筆進場金額中位數 | 1,864,102 |
+| 單筆進場金額最大值 | 2,715,865（獲利累積後，資金大於 `capital`） |
+| `MaxPosition` | 10,433,563（當時的資金為 `capital` 加已實現損益） |
+| `Invest` | 10,000,000（等於 `capital`） |
 
 此時 `rp.report` 的 `Strategy` 欄是共用資金池的組合結果。
+
+!!! note "比例下單要填 capital"
+    沒有填 `capital` 時起始資金為 0，比例下單的口數全部為 0，無法產生報告，見下方「錯誤處理」。
 
 資金 × 比例不足以買進一個單位（例如以張計時的一張台股）時，該筆口數依 `floor` 取整為 0。所有交易都是 0 時無法產生報告，見下方「錯誤處理」。
 
 ### 固定數量下單
 
-數量大於等於 1 時，`capital` 不參與計算。同一組固定 1 口的策略，`capital` 設 10 萬、100 萬、1 億時，`Invest`、`NetProfit`、`MaxPosition`、`TotalTrades`、`TotalReturns`、`AvgCashUtilizationRate` 都相同，`TotalReturns` 為 `NetProfit / Invest`。
+數量大於等於 1 時，交易數量不受 `capital` 影響，`NetProfit`、`MaxPosition`、`TotalTrades` 都相同；`capital` 只決定報酬率的分母（`TotalReturns` 為 `NetProfit / Invest`）。
+
+同一組固定 1,000 股的 2330 策略，填不同 `capital` 的結果（2026-12-24 執行）：
+
+| `capital` | `Invest` | `NetProfit` | `TotalReturns` | `MddRatio` | `AvgCashUtilizationRate` |
+|---|---|---|---|---|---|
+| `0`（預設） | 1,608,508 | 622,791 | 38.7% | -19.1% | 66.6% |
+| `1_000_000` | 1,608,508 | 622,791 | 38.7% | -19.1% | 66.6% |
+| `2_000_000` | 2,000,000 | 622,791 | 31.1% | -16.7% | 43.2% |
+| `10_000_000` | 10,000,000 | 622,791 | 6.2% | -4.6% | 10.2% |
+
+- 看單一規則的績效時，`capital` 用預設的 `0`，報酬率以實際需要投入的本金計算。
+- 看整個帳戶的報酬率時，`capital` 填帳戶資金，閒置的現金也算在本金內。`capital` 小於實際需要投入的金額時，`Invest` 以實際需要的金額為準。
 
 每筆固定金額時，數量 ＝ 金額 ÷ 價格，也就是股數，搭配 `unit=1`。各檔依自己的訊號進出，互不影響：
 
@@ -5868,9 +5923,34 @@ qty = max(1, round(100000 / (row['Close'] * 1000)))    # unit=1000
 |---|---|---|
 | 數量 | 小於 1，為投入資金的比例 | 大於等於 1，為實際股數 |
 | `unit` | `1000` 或 `1` 皆可 | `1` |
-| `capital` | 生效，限制總資金 | 不參與計算 |
+| `capital` | 必填，換算口數並作為本金 | 選填，只作為報酬率的本金 |
 | 適用 | 多檔輪動、資金有限 | 各檔訊號獨立、評估單一規則的期望值 |
 | 查看結果 | `rp.report` 的 `Strategy` 欄 | 各檔的欄位 |
+
+### 調倉時的成本
+
+比例下單的口數在進場時決定，持有期間不會重算。要定期把部位調回目標權重時，在調倉日先全部出場、再依比例進場：
+
+```python
+def on_bar(self, row):
+    if row['index'] % 20 == 0:                       # 每 20 根調倉一次
+        if self.global_qty > 0:
+            self.Condition.Global(True, -self.global_qty, 0, self.PriceType.market_ioc, None, 'out')
+        self.Condition.Global(True, 0.2, 0, self.PriceType.market_ioc, None, 'in')
+```
+
+兩張單在同一時間、以同一價格成交，實際下單時只需要買賣差額。`net_cost=True` 讓重疊的數量不收成本，例如賣出 6 張、買進 7 張時，只計算買進 1 張的手續費：
+
+```python
+rp = bt.generate_report(core_dic, capital=1_000_000, net_cost=True)
+```
+
+以上面五檔各 `0.2`（`unit=1`）執行的結果（2026-12-24）：
+
+| `net_cost` | `TotalTrades` | `TradeCost` | `NetProfit` |
+|---|---|---|---|
+| `False` | 125 | 189,674 | 653,924 |
+| `True` | 125 | 17,113 | 889,401 |
 
 ## 產出內容
 
@@ -5953,7 +6033,7 @@ rp.dashboard()                                      # notebook
 | 總覽 | 上方 10 張卡片（總報酬率、平均年報酬、年化報酬、投資金額、淨利潤、勝率、Calmar、Sharpe、Sortino、年化波動率）；近期報酬與交易次數、資金使用率、資料明細（含 `MddRatio`／`MddAmount`／`MddDuration`）；累計報酬、月報酬熱圖（% 與金額；% 為當月損益 ÷（月末 `invest` ＋ 上月底累計損益），全年同理直接計算）、損益與回撤（金額）圖、最大 5 次回撤（天數／金額）表 |
 | 績效分析 | 個股績效表（交易次數、勝率、`total_qty`、報酬率、損益）、每日摘要 |
 | 交易明細 | 委託（最新委託／全部委託）、成交（最新庫存／全部成交） |
-| 個股分析 | 選擇股票後顯示 K 線（含進出場標記，並畫出策略的 `self.char`／`self.char1` 指標）、進出場規則績效、個股委託、個股成交 |
+| 個股分析 | 選擇股票後顯示 K 線（含進出場標記與成交量，並畫出策略的 `self.char`／`self.char1` 指標）、該檔的損益曲線（損益與已平倉損益）、進出場規則績效、個股委託、個股成交。圖下方的按鈕可切換顯示期間 |
 
 `rp.report` 的每一列都會出現在總覽（卡片或表格），新增的列會自動加在「資料明細」的最後。
 
@@ -6011,7 +6091,7 @@ rp.set_benchmark(data)
 | `price` | 實際成交價格 |
 | `after_qty` | 成交後的持倉數量 |
 | `uid` | 唯一委託識別碼 |
-| `math_uid` | 配對用識別碼（對應進出場配對） |
+| `math_uid` | 委託的 `match_uid`：綁定的持倉 `uid` 或群組名稱 |
 
 ### `rp.trade_detail`
 
@@ -6051,7 +6131,7 @@ rp.set_benchmark(data)
 | `unrealized` | 未實現損益（`entry_cost + market_value`） |
 | `realized` | 已實現損益（`profit_loss - unrealized`） |
 | `position` | 當日盤中最大的持倉成本（以保證金或進場金額計），含當沖與開盤時已持有的部位 |
-| `invest` | 到當日為止曾經需要投入的最大本金，只增不減，為報酬率的分母。依逐筆進出計算：進場付出進場金額、出場收回出場金額（含損益），依時間累計後取最低點，當沖佔用的資金也會計入；同一時點依出場、進場、當沖出場的順序處理。再依 `margin_call` 計入未平倉的浮動虧損，取較大者 |
+| `invest` | 到當日為止曾經需要投入的最大本金，只增不減，為報酬率的分母。依逐筆進出計算：進場付出進場金額、出場收回出場金額（含損益），依時間累計後取最低點，當沖佔用的資金也會計入；同一時點依出場、進場、當沖出場的順序處理。再依 `margin_call` 計入未平倉的浮動虧損，取較大者。有填 `capital` 時，從第一筆交易前一天起至少是 `capital` |
 | `dd` | 當日回撤金額，等於 `profit_loss - profit_loss.cummax()`（創新高當天為 0）。`rp.report` 的 `MddAmount` 是它的最小值 |
 | `dd_pct` | 當日回撤比率，等於 `dd / (invest + profit_loss.cummax())`：分母是高點時的權益加上之後投入的本金，損益回到前高才歸零。`rp.report` 的 `MddRatio` 是它的最小值 |
 | `PNL/COST` | 累計損益 ÷ 累計進場成本 |
@@ -6079,8 +6159,8 @@ rp.set_benchmark(data)
 | `WinRate` | 勝率（已平倉交易中 `pnl > 0` 的比例） |
 | `ProfitLossRatio` | 盈虧比：已平倉交易的獲利總額 ÷ 虧損總額，未平倉不計 |
 | `MaxPosition` | 期間最大持倉成本（`position` 的峰值） |
-| `Invest` | 期間最大投入本金（`invest` 的峰值，受 `margin_call` 影響） |
-| `AvgCashUtilizationRate` | 平均資金使用率：每日 `position / (invest + max(profit_loss, 0))` 的平均 |
+| `Invest` | 期間最大投入本金（`invest` 的峰值，受 `margin_call` 與 `capital` 影響） |
+| `AvgCashUtilizationRate` | 平均資金使用率：每日 `position / (invest + realized)` 的平均。分母為投入本金加累計已實現損益；當天持有後虧損出場時，該日比率可能略高於 100% |
 | `TotalTrades` | 總交易筆數（含未平倉） |
 | `ProfitTimes`／`LossTimes` | 獲利／虧損筆數（已平倉） |
 | `NetProfit` | 淨利，等於 `round(daily['profit_loss'].iloc[-1])` |
@@ -6109,7 +6189,7 @@ exposure = (rp.daily['position'].abs() > 0).mean()     # 有部位的交易日�
 
 | 錯誤訊息 | 原因 | 處理方式 |
 |---|---|---|
-| `RuntimeError: make_daily: 每日損益全為 0，無法產生報表。`<br>`常見原因是 pandas / numpy 版本不相容導致索引對不起來，...` | 所有交易的口數都是 0。最常見的情況是比例下單時，資金 × 比例不足以買進一個單位（例如台股一張 1000 股），口數依 `floor` 取整為 0 | 提高 `capital`、減少檔數，或改用 `unit=1` 以股計 |
+| `RuntimeError: make_daily: 每日損益全為 0，無法產生報表。`<br>`常見原因是 pandas / numpy 版本不相容導致索引對不起來，...` | 所有交易的口數都是 0。最常見的情況是比例下單時沒有填 `capital`，或資金 × 比例不足以買進一個單位（例如台股一張 1000 股），口數依 `floor` 取整為 0 | 填入 `capital`；已填時提高 `capital`、減少檔數，或改用 `unit=1` 以股計 |
 | `KeyError: 'MA20_60_2330'` | 單策略時 `rp.report` 只有 `Strategy` 欄，以 `config.name` 取欄會找不到 | 單策略以 `'Strategy'` 取值，見上方「`rp.report` 的欄」 |
 
 ## 相關頁面
@@ -6351,7 +6431,7 @@ core.feed_data(df, ['DateTime', '開盤價', '最高價', '最低價', '收盤�
 cfg = bt.config(name='MA20_60_2330', symbol=SYM,
                 fee=0.001425, tax_long=0, tax_short=0.003, unit=1)   # 個股稅率（ETF 用 0.001）
 bench = df.set_index('DateTime')['收盤價']                           # buy&hold 對照
-rp = bt.generate_report({cfg: core}, capital=1_000_000, benchmark=bench)
+rp = bt.generate_report({cfg: core}, benchmark=bench)
 rp.dashboard(path='dashboard_ma.html', view='web')      # ★ 腳本裡要給 path；'web' = 存檔並開瀏覽器
 ```
 
@@ -6370,7 +6450,7 @@ rp.dashboard(path='dashboard_ma.html', view='web')      # ★ 腳本裡要給 pa
 - 部位：每檔 `qty = 1/檔數`
 - 資金：`capital=10_000_000`
 
-`qty` 填 0～1 的比例時，`capital` 才會生效。以固定口數下單時走向量化路徑，`capital` 不參與計算。
+`qty` 填 0～1 的比例時，口數由 `capital` 換算，`capital` 必填。以固定口數下單時，`capital` 不影響口數，只作為報酬率的本金。
 
 ```python
 SYMS = ['2330', '2317', '2454', '1301', '2882']
@@ -6409,7 +6489,7 @@ rp.dashboard(path='dashboard_portfolio.html', view='web')
 
 - `rp.report` 只有 `Strategy` 欄是組合的績效；其餘各欄是「該檔獨佔全部資金」的單獨視角，逐檔加總不等於 `Strategy`。
 - 權重上限是 `1/檔數`：`capital` 只累加已實現損益，不扣除未平倉部位佔用的資金。N 檔同時進場時，每檔都以同一份 `capital` 的比例計算口數，`weight × 同時持有檔數 > 1` 就形成隱性槓桿。
-- `capital × weight` 買不起一個交易單位（台股以張計為 1000 股）時，`floor` 會把口數取整為 0；所有口數都為 0 時會出現 `RuntimeError: make_daily: 每日損益全為 0`。此訊息提到版本相容性，但在這種情況下原因是資金不足。處理方式：提高 `capital`、減少檔數，或改用零股 `unit=1`（檔數多、資金小時建議使用零股，見下方「目標權重輪動」）。
+- `capital × weight` 買不起一個交易單位（台股以張計為 1000 股）時，`floor` 會把口數取整為 0；所有口數都為 0 時會出現 `RuntimeError: make_daily: 每日損益全為 0`。此訊息提到版本相容性，但在這種情況下原因是資金不足。沒有填 `capital` 時也會出現同樣的訊息。處理方式：提高 `capital`、減少檔數，或改用零股 `unit=1`（檔數多、資金小時建議使用零股，見下方「目標權重輪動」）。
 
 ## 台指期雙均線多空反手
 
@@ -6598,12 +6678,12 @@ rp.dashboard(path='dashboard_rotation.html', view='web')
 
 ### 零股與整股
 
-`unit=1` 表示以股計價，也就是零股。小資金做多檔輪動時，實際交易本來就是買零股。以下是另一組設定（capital 100 萬、20 檔、`W=1/20`）的執行對照：
+`unit=1` 表示以股計價，也就是零股。小資金做多檔輪動時，實際交易本來就是買零股。以 capital 100 萬、20 檔、`W=1/20` 為例：
 
 | 設定 | 結果 |
 |---|---|
-| `unit=1`（零股） | 正常執行。單筆進場中位數 53,031 元（≈ capital/20）、股數中位數 1560 股、最小 120 股 |
-| `lot_size='inf,0,floor,1000'`（整股） | 全期只成交 2 筆，無法產生報表 |
+| `unit=1`（零股） | 正常執行，單筆進場金額約為 capital 的 1/20（5 萬元） |
+| `lot_size='inf,0,floor,1000'`（整股） | 口數幾乎都取整為 0，無法產生報表 |
 
 整股的情況下，`capital × 1/20 = 5 萬`，買不起一張台股，`floor` 把口數取整為 0，並出現以下錯誤：
 
@@ -6703,7 +6783,7 @@ def opt(n_fast=20, n_slow=60):
     core = MaCross()
     core.n_fast, core.n_slow = n_fast, n_slow      # 覆寫 on_init 設的 self.xxx
     core.feed_data(df, ['DateTime','開盤價','最高價','最低價','收盤價','成交量'])
-    return bt.generate_report({cfg: core}, capital=1_000_000)
+    return bt.generate_report({cfg: core})
 
 best = bt.Tools.optimize(opt, {'n_fast': [5, 30, 5], 'n_slow': [40, 120, 10]}, times=20)
 rp_best = opt(**best)
@@ -7191,7 +7271,7 @@ api.MSMP.msmp_to_dic(names, *dataframes, startday='20100101')
 
 # api.bt
 
-> 以 2026-10-30 實際執行結果為準
+> 以 2026-12-24 實際執行結果為準
 
 事件驅動回測引擎。繼承 `Core` 寫策略、用 `config` 設定商品規格與成本、用 `generate_report` 產出績效報告。
 
@@ -7254,7 +7334,7 @@ class MyStrategy(api.bt.Core):
 | `trade_type` | 委託型別：`self.PriceType.market_ioc`／`limit_ioc`／`limit_rod`／`stop_rod`／`compel_now` |
 | `cancel_triggered` | `True` 時取消這筆委託；不需要時傳 `None` |
 | `rule` | 規則名稱，報表依此分組 |
-| `match_uid` | 要平掉的持倉 `uid`；預設為新倉 |
+| `match_uid` | 委託的群組：同一個 `match_uid` 有一張成交，其餘取消（OCO）。填持倉 `uid` 時優先平掉該筆持倉，也可填自訂名稱（例如 `'g1'`） |
 
 ```python
 self.Condition.Global(row['sig'] and self.global_qty == 0, 1, 0,
@@ -7271,7 +7351,7 @@ self.Condition.Global(row['sig'] and self.global_qty == 0, 1, 0,
 | `self.orders` | 未成交委託 |
 | `self.row` / `self.row_list` | 當根 K 棒／所有已收盤 K 棒 |
 | `self.Ind` | 技術指標（`ema`、`rsi`、`macd`、`atr`…共 25 個） |
-| `self.char` / `self.char1` | 要畫在報告 K 線主圖／副圖的值 |
+| `self.char` / `self.char1` / `self.char2` | 要畫在 K 線主圖／副圖／第二個副圖的值；`self.char2` 只顯示在 `core.show_monitor()` |
 | `self.tick_map` | 跳動單位表；台指期設 `[(np.inf, 1)]` |
 
 詳細說明：[撰寫策略](backtest-strategy.md)、[下單與成交](backtest-order.md)
@@ -7302,15 +7382,16 @@ api.bt.config(name='strategy', symbol='symbol', tax_long=0, tax_short=0,
 ## generate_report
 
 ```python
-rp = api.bt.generate_report(core_dic, margin_call=0, capital=1000000, benchmark=None)
+rp = api.bt.generate_report(core_dic, margin_call=0, capital=0, benchmark=None, net_cost=False)
 ```
 
 | 參數 | 說明 | 預設 |
 |---|---|---|
 | `core_dic` | `{config: 跑完的策略}`，可放多組一起比較 | 必填 |
 | `margin_call` | 維持水位：帳戶淨值至少要維持在收盤持倉成本的幾成，不足時補錢並計入 `invest`；`True`／`False` 等於 `1`／`0` | `0` |
-| `capital` | 起始資金（比例下單時生效） | `1000000` |
+| `capital` | 起始資金。比例下單時必填，用來換算口數；填了之後 `invest` 至少是這個金額 | `0` |
 | `benchmark` | 基準的每日收盤價（`dict` / `Series`） | `None` |
+| `net_cost` | `True` 時，同一檔在同一時間、同一價格一出一進的重疊數量不收成本，用於全部出場再進場的調倉 | `False` |
 
 ### rp 的成員
 
@@ -7377,7 +7458,7 @@ rp.dashboard(view='web')
 | 錯誤訊息 | 原因 | 處理方式 |
 |---|---|---|
 | `RuntimeError: 還沒有任何 K 棒就下單了 (self.row 是空的)。Condition.Global 只能在 on_bar / on_intrabar / on_position 裡呼叫，on_init 只用來初始化參數。` | 在 `on_init` 中下單 | `on_init` 只設定參數與狀態容器，下單放在 `on_bar`、`on_intrabar` 或 `on_position`。見 [撰寫策略](backtest-strategy.md) |
-| `RuntimeError: make_daily: 每日損益全為 0，無法產生報表。…常見原因是 pandas / numpy 版本不相容…` | 資金不足以買進一個交易單位時部位為 0，每日損益全為 0，產生此訊息 | 提高 `capital`、減少檔數，或改用單價較低的標的。台股一張為 1000 股。見 [商品設定與績效報告](backtest-report.md) |
+| `RuntimeError: make_daily: 每日損益全為 0，無法產生報表。…常見原因是 pandas / numpy 版本不相容…` | 比例下單沒有填 `capital`，或資金不足以買進一個交易單位時，部位為 0，每日損益全為 0，產生此訊息 | 填入 `capital`；已填時提高 `capital`、減少檔數，或改用單價較低的標的。台股一張為 1000 股。見 [商品設定與績效報告](backtest-report.md) |
 | `AttributeError: 'generate_report' object has no attribute 'trade'` | `generate_report` 沒有 `trade` 屬性 | 逐筆交易使用 `rp.trade_detail` |
 
 ## 相關頁面
@@ -7509,7 +7590,7 @@ top_n=20, capital=100萬, max_w=0.20
 |---|---|---|
 | 選股 | 單因子 YoY 排序 | 6 因子 percentile 合成 |
 | 可交易性 | 只限上市 | 三層：流動性排名 + 衝擊成本地板 + 最低股價 |
-| 部位 | 每檔固定 10 萬（`capital` 不生效、無複利） | 每檔 1/N（`capital` 生效、有複利） |
+| 部位 | 每檔固定 10 萬（`capital` 不影響股數、無複利） | 每檔 1/N（以 `capital` 換算股數、有複利） |
 | 換股日 | 只有月頻 | 月頻 ∪ 季頻 |
 | 對齊 | 未說明 | `union` → `ffill` → `reindex` |
 
@@ -7519,7 +7600,7 @@ top_n=20, capital=100萬, max_w=0.20
 |---|---|
 | 「做多因子，不要單因子」 | 選股方式從單一排序改為合成分數。單因子排序容易選到極端值，例如上述 YoY 的情況 |
 | 「要有可交易性過濾：流動性、衝擊成本、最低股價」 | 三句中最關鍵的一句。衝擊成本地板（`capital × max_w / impact`）不會自動加入，提問中說明「要考慮衝擊成本」時才會加上 |
-| 「用目標權重輪動，不要固定金額」 | 「每檔 10 萬」以固定口數下單，`capital` 不參與計算，也沒有複利。說明「目標權重」時，才會以 `1/N` 百分比下單，見 [商品設定與績效報告](backtest-report.md) |
+| 「用目標權重輪動，不要固定金額」 | 「每檔 10 萬」以固定口數下單，`capital` 不影響股數，也沒有複利。說明「目標權重」時，才會以 `1/N` 百分比下單，見 [商品設定與績效報告](backtest-report.md) |
 
 ## 期貨策略
 
@@ -7845,8 +7926,8 @@ d = src.reindex(src.index.union(R)).ffill().reindex(R)
 
 ```text
 【部位】固定金額（qty >= 1, unit=1）還是目標權重（qty < 1）？
-        → 固定金額：capital 不生效、無複利
-        → 目標權重：capital 生效、有複利
+        → 固定金額：capital 不影響股數、無複利
+        → 目標權重：capital 必填、有複利
 【成本】台股個股 fee=0.001425, tax_short=0.003, unit=1
         台股 ETF  tax_short=0.001
         台指期    fee=500, unit=200, tick_map=[(inf,1)]
@@ -7970,7 +8051,7 @@ qty = max(1, round(100000 / (row['Close'] * 1000)))    # unit=1000
 | 追問 | 說明 |
 |---|---|
 | 每檔 10 萬要怎麼設？ | `qty = 100000/row['Close']` 搭配 `unit=1`。直接填金額或使用 `unit=1000`，進場金額都不是 10 萬 |
-| `capital` 要設多少？ | 在這個寫法下沒有作用。`qty >= 1` 走固定口數路徑，`capital` 不參與計算；實測設 10 萬、100 萬、1 億，報表數字完全相同 |
+| `capital` 要設多少？ | `qty >= 1` 時 `capital` 不影響股數與損益，只決定報酬率的分母。看單一規則的績效用預設的 `0`；看整個帳戶的報酬率時填帳戶資金 |
 | 報表看哪一欄？ | 固定金額下單時，逐檔各自看。`Strategy` 欄是共用資金池視角，只在比例下單時有意義 |
 | 扣成本前是賺是賠？ | 建議每次都追問，見本頁開頭 |
 
@@ -7982,7 +8063,7 @@ qty = max(1, round(100000 / (row['Close'] * 1000)))    # unit=1000
 |---|---|---|
 | `qty` | >= 1，實際股數 | < 1，佔資金池的比例（`1/10`） |
 | `unit` | 必須為 1 | 1000 或 1 都可以 |
-| `capital` | 不生效 | 生效，作為資金約束（`generate_report(..., capital=1_000_000)`） |
+| `capital` | 選填，只作為報酬率的本金 | 必填，作為資金約束（`generate_report(..., capital=1_000_000)`） |
 | 報表欄位 | 逐檔各自看 | `rp.report['Strategy']` |
 | 適合 | 檢視單一規則的期望值 | 資金有限、10 檔輪動 |
 
@@ -8070,13 +8151,13 @@ qty = max(1, round(100000 / (row['Close'] * 1000)))    # unit=1000
 
 ### 要特別說明的規格：組合報表的欄位
 
-`rp.report` 中，`Strategy` 以外的每一欄都是「該檔獨佔全部資金」的單獨視角，逐檔加總不等於 `Strategy`。實測（2026-11-23，5 檔各 `1/5`、`capital=10_000_000`）：逐檔 `Invest` 加總為 10,768,933，`Strategy` 為 9,372,687。
+`rp.report` 中，`Strategy` 以外的每一欄都是「該檔獨佔全部資金」的單獨視角，逐檔加總不等於 `Strategy`。實測（2026-12-24，5 檔各 `1/5`、`capital=10_000_000`）：每一檔的 `Invest` 都是 10,000,000，加總為 50,000,000，`Strategy` 為 10,000,000；逐檔 `NetProfit` 加總為 3,265,166，`Strategy` 為 2,851,262。
 
 ### 建議追問
 
 | 追問 | 說明 |
 |---|---|
-| `capital` 有生效嗎？ | 以 `qty=1` 固定口數下單時走向量化路徑，`capital` 不參與計算。要讓 `capital` 生效，使用比例下單（`qty < 1`） |
+| `capital` 有生效嗎？ | 以 `qty=1` 固定口數下單時，`capital` 不影響口數，只改變報酬率的分母。要以資金決定口數，使用比例下單（`qty < 1`） |
 | 會不會有隱性槓桿？ | 會。`capital` 只累加已實現損益，未平倉部位不扣除可用資金。N 檔同時進場時，`weight × 同時持有檔數 > 1` 就形成槓桿；`weight=1/檔數` 可以避免 |
 | 最佳化出來的參數可信嗎？ | 評分是 `CalmarRatio`（`CAGR / abs(MddRatio)`），不考慮交易次數，可能選出只交易幾次、剛好都獲利的參數。參數最佳化本身會帶來過度配適，建議至少切成前後兩段分別驗證，見 [技術指標與參數最佳化](backtest-tools.md) |
 
@@ -8141,7 +8222,7 @@ qty = max(1, round(100000 / (row['Close'] * 1000)))    # unit=1000
 | 先套可交易遮罩再排名 | 排名母體包含買不到的股票 |
 | 反向因子用 `1 - p`，缺值填 `0.5` | 用負號會使排名方向錯誤；缺值填 0 會懲罰沒有資料的股票 |
 | 價格門檻、成交額使用未還原 `Close`；`Volume` 單位是張，要 `×1000` | 門檻差好幾倍、成交額差 1000 倍 |
-| 輪動用 `qty = 1/N`（比例下單）；小資金用 `unit=1`（零股） | 固定口數時 `capital` 不參與計算；整股買不起時口數取整為 0 |
+| 輪動用 `qty = 1/N`（比例下單）；小資金用 `unit=1`（零股） | 固定口數時 `capital` 不影響口數；比例下單沒填 `capital`、或整股買不起時，口數為 0 |
 | 台股只填 `tax_short=0.003`（ETF 為 `0.001`），`tax_long=0` | 證交稅重複計算 |
 | 指標寫進 `self.char`（主圖）／`self.char1`（副圖） | 寫進後就會畫在 `show_monitor()` 與 `rp.dashboard()` 的 K 線上，不需要自行修改 HTML |
 

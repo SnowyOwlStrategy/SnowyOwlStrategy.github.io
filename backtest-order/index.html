@@ -1422,6 +1422,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#二擇一委託oco" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二擇一委託（OCO）
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2435,6 +2446,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#二擇一委託oco" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二擇一委託（OCO）
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2627,7 +2649,7 @@
 <td><code>match_uid</code></td>
 <td><code>str</code></td>
 <td><code>''</code></td>
-<td>要平掉的持倉 <code>uid</code>。<code>''</code> 表示不綁定持倉：建立新倉，有反向部位時依序沖銷</td>
+<td>委託的群組。同一個 <code>match_uid</code> 的委託有一張成交時，其餘未成交的委託立即取消（OCO，二擇一）。填持倉的 <code>uid</code>：成交時優先沖銷該筆持倉；填自訂名稱（例如 <code>'g1'</code>）：把幾張委託設為同一組；<code>''</code>：不分組，有反向部位時從最新的持倉開始沖銷</td>
 </tr>
 </tbody>
 </table>
@@ -2644,13 +2666,34 @@
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>                      <span class="bp">self</span><span class="o">.</span><span class="n">PriceType</span><span class="o">.</span><span class="n">market_ioc</span><span class="p">,</span> <span class="n">short</span><span class="p">,</span> <span class="s1">&#39;long&#39;</span><span class="p">)</span>
 </span></code></pre></div>
 <h3 id="綁定特定持倉出場">綁定特定持倉出場</h3>
-<p>有多筆持倉時，不帶 <code>match_uid</code> 的出場單會依序沖銷，各筆持倉無法分別出場。要讓每筆持倉獨立出場，在 <code>on_position</code> 中以 <code>P.uid</code> 綁定：</p>
+<p>有多筆持倉時，不帶 <code>match_uid</code> 的出場單從最新的持倉開始沖銷，各筆持倉無法分別出場。要讓每筆持倉獨立出場，在 <code>on_position</code> 中以 <code>P.uid</code> 綁定：</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">on_position</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">P</span><span class="p">):</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">rule</span> <span class="o">==</span> <span class="s1">&#39;bk&#39;</span><span class="p">:</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">Condition</span><span class="o">.</span><span class="n">Global</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">entry_price</span> <span class="o">+</span> <span class="mi">5</span><span class="p">,</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>                              <span class="bp">self</span><span class="o">.</span><span class="n">PriceType</span><span class="o">.</span><span class="n">limit_rod</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;exit&#39;</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
 </span></code></pre></div>
 <p>綁定的持倉已經平倉時，框架會自動撤銷這張委託。策略同時使用內建停損停利或反手時，自訂的平倉單以這種方式綁定，避免持倉已被平掉後又成交而反向建倉，見 <a href="../backtest-strategy/">撰寫策略</a>。</p>
+<h3 id="二擇一委託oco">二擇一委託（OCO）</h3>
+<p>幾張委託填同一個 <code>match_uid</code> 時，其中一張成交，其餘立即取消。進場與出場都適用。</p>
+<p>突破買進、跌破放空，只成交先觸發的一邊：</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">on_bar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">row</span><span class="p">):</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s1">&#39;index&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">Condition</span><span class="o">.</span><span class="n">Global</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span> <span class="mi">105</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">PriceType</span><span class="o">.</span><span class="n">stop_rod</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;bk&#39;</span><span class="p">,</span> <span class="s1">&#39;g1&#39;</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">Condition</span><span class="o">.</span><span class="n">Global</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">95</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">PriceType</span><span class="o">.</span><span class="n">stop_rod</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;sk&#39;</span><span class="p">,</span> <span class="s1">&#39;g1&#39;</span><span class="p">)</span>
+</span></code></pre></div>
+<p>第 1 根最高 106 時 <code>bk</code> 以 105 成交，<code>sk</code> 同時取消；第 2 根跌到 90 也不會再成交。兩張委託不設 <code>match_uid</code> 時，第 2 根的 <code>sk</code> 會以 95 成交並平掉多單。</p>
+<p>分批停利的委託綁定同一筆持倉時，第一張成交後其餘委託也會取消，在 <code>on_position</code> 中重新送出剩下的委託：</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">on_position</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">P</span><span class="p">):</span>                 <span class="c1"># 進場 2 口後觸發一次，平掉 1 口後再觸發一次</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">rule</span> <span class="o">!=</span> <span class="s1">&#39;bk&#39;</span><span class="p">:</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="k">return</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">current_qty</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">Condition</span><span class="o">.</span><span class="n">Global</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">entry_price</span> <span class="o">+</span> <span class="mi">4</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">PriceType</span><span class="o">.</span><span class="n">limit_rod</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;tp1&#39;</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">Condition</span><span class="o">.</span><span class="n">Global</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">entry_price</span> <span class="o">+</span> <span class="mi">8</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">PriceType</span><span class="o">.</span><span class="n">limit_rod</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;tp2&#39;</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">uid</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">群組名稱</p>
+<p>持倉的 <code>uid</code> 是五位數字，自訂的群組名稱使用英文開頭的文字（例如 <code>'g1'</code>），避免與 <code>uid</code> 相同。</p>
+</div>
 <h2 id="委託型別-pricetype">委託型別 PriceType</h2>
 <p>以 <code>self.PriceType.xxx</code> 傳給 <code>trade_type</code>。</p>
 <table>
@@ -2767,6 +2810,7 @@
 <ul>
 <li>限價單（<code>limit_*</code>）：開盤價已優於限價時，以開盤價成交；否則盤中觸及限價時，以限價成交。</li>
 <li>觸價單（<code>stop_rod</code>）：開盤價已越過觸價時，以開盤價成交；否則盤中穿越觸價時，以觸價成交。</li>
+<li>同一根 K 棒有多張委託可以成交時，依前一根 <code>on_bar</code> 中呼叫 <code>Global()</code>（包含 <code>set_STL()</code> 等方法）的順序撮合。</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">跳空時的停損價</p>
@@ -2823,12 +2867,13 @@
 <ul>
 <li><code>name</code> 與進場時 <code>Global()</code> 的 <code>rule</code> 相同，停損停利會套用到該規則建立的持倉。</li>
 <li>這四個方法依當前持倉重算出場價並更新出場委託，要在 <code>on_bar</code> 中每根 K 棒無條件呼叫一次，不放在 <code>if</code> 內；沒有呼叫的 K 棒，出場價不會更新。</li>
+<li>同一筆持倉的停損與停利是二擇一：一張成交，其餘取消。同一根 K 棒同時碰到停損價與停利價時，先呼叫的方法先成交；要以較保守的方式評估，先呼叫 <code>set_STL()</code>。</li>
 </ul>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="bp">self</span><span class="o">.</span><span class="n">Condition</span><span class="o">.</span><span class="n">Global</span><span class="p">(</span><span class="n">con1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">PriceType</span><span class="o">.</span><span class="n">market_ioc</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;long&#39;</span><span class="p">)</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="bp">self</span><span class="o">.</span><span class="n">Condition</span><span class="o">.</span><span class="n">set_STL</span><span class="p">(</span><span class="s1">&#39;long&#39;</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">)</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="bp">self</span><span class="o">.</span><span class="n">Condition</span><span class="o">.</span><span class="n">set_PFT</span><span class="p">(</span><span class="s1">&#39;long&#39;</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="bp">self</span><span class="o">.</span><span class="n">Condition</span><span class="o">.</span><span class="n">set_TGT_PFT</span><span class="p">(</span><span class="s1">&#39;long&#39;</span><span class="p">,</span> <span class="mf">2.7</span><span class="p">,</span> <span class="mf">32.0</span><span class="p">)</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="bp">self</span><span class="o">.</span><span class="n">Condition</span><span class="o">.</span><span class="n">set_MoveLoss</span><span class="p">(</span><span class="s1">&#39;long&#39;</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="bp">self</span><span class="o">.</span><span class="n">Condition</span><span class="o">.</span><span class="n">Global</span><span class="p">(</span><span class="n">con1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">PriceType</span><span class="o">.</span><span class="n">market_ioc</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;long&#39;</span><span class="p">)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="bp">self</span><span class="o">.</span><span class="n">Condition</span><span class="o">.</span><span class="n">set_STL</span><span class="p">(</span><span class="s1">&#39;long&#39;</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">)</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="bp">self</span><span class="o">.</span><span class="n">Condition</span><span class="o">.</span><span class="n">set_PFT</span><span class="p">(</span><span class="s1">&#39;long&#39;</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="bp">self</span><span class="o">.</span><span class="n">Condition</span><span class="o">.</span><span class="n">set_TGT_PFT</span><span class="p">(</span><span class="s1">&#39;long&#39;</span><span class="p">,</span> <span class="mf">2.7</span><span class="p">,</span> <span class="mf">32.0</span><span class="p">)</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="bp">self</span><span class="o">.</span><span class="n">Condition</span><span class="o">.</span><span class="n">set_MoveLoss</span><span class="p">(</span><span class="s1">&#39;long&#39;</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)</span>
 </span></code></pre></div>
 <h3 id="出場價">出場價</h3>
 <p>以多單為例（極值價 ＝ <code>entry_price + P.max_earn</code>），空單方向相反。</p>
@@ -2869,9 +2914,9 @@
 </tbody>
 </table>
 <p>進場價 100、價格最高到 120（<code>max_earn = 20</code>）時：</p>
-<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>set_STL(&#39;bk&#39;, 5)          → stop_rod @ 95.0    = 100 × 0.95
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>set_MoveLoss(&#39;bk&#39;, 5)     → stop_rod @ 114.0   = 120 × 0.95        ← 極值價格的 5%
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>set_TGT_PFT(&#39;bk&#39;, 1, 30)  → stop_rod @ 114.0   = 120 − 20 × 0.30   ← 獲利點數的 30%
+<div class="language-text highlight"><span class="filename">輸出</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>set_STL(&#39;bk&#39;, 5)          → stop_rod @ 95.0    = 100 × 0.95
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>set_MoveLoss(&#39;bk&#39;, 5)     → stop_rod @ 114.0   = 120 × 0.95        ← 極值價格的 5%
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>set_TGT_PFT(&#39;bk&#39;, 1, 30)  → stop_rod @ 114.0   = 120 − 20 × 0.30   ← 獲利點數的 30%
 </span></code></pre></div>
 <p><code>set_MoveLoss</code> 的 <code>DS</code> 以極值價格為基準，<code>set_TGT_PFT</code> 的 <code>PFT</code> 以獲利點數為基準，兩者的數值不能互相換用；上例兩者都是 114 只是數字剛好相同。</p>
 <h3 id="保留的-rule-名稱">保留的 rule 名稱</h3>
@@ -2879,8 +2924,8 @@
 <h2 id="委託價依-tick_map-調整">委託價依 tick_map 調整</h2>
 <p>所有非 0 的委託價，包括限價、觸價、<code>compel_now</code> 的價格，以及 <code>set_STL()</code> 等算出的出場價，都會依 <code>self.tick_map</code> 四捨五入到合法的跳動單位。</p>
 <p>預設的 <code>tick_map</code> 是台股現股的規則，價格 1000 以上時以 5 為單位，台指期 18000 點附近的價格會被調整為 5 點的倍數。期貨策略要在 <code>on_init</code> 中設定：</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">on_init</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">tick_map</span> <span class="o">=</span> <span class="p">[(</span><span class="nb">float</span><span class="p">(</span><span class="s1">&#39;inf&#39;</span><span class="p">),</span> <span class="mi">1</span><span class="p">)]</span>      <span class="c1"># 台指期、小台：1 點</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">on_init</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">tick_map</span> <span class="o">=</span> <span class="p">[(</span><span class="nb">float</span><span class="p">(</span><span class="s1">&#39;inf&#39;</span><span class="p">),</span> <span class="mi">1</span><span class="p">)]</span>      <span class="c1"># 台指期、小台：1 點</span>
 </span></code></pre></div>
 <p>以一支台指期均線策略（2017～2026，62 次結算）為例，未設定時結算的 <code>compel_now</code> 價格全部是 5 的倍數，每次最多偏差 2 點、累計 9 點。只使用市價單的策略影響較小；使用限價或停損委託的策略，每一筆委託價都會被調整。</p>
 <h2 id="常用寫法">常用寫法</h2>
@@ -2914,7 +2959,7 @@
 </tr>
 <tr>
 <td>以資金的 30% 進場</td>
-<td><code>Global(sig, 0.3, ...)</code>，並在 <code>config()</code> 設定 <code>lot_size</code></td>
+<td><code>Global(sig, 0.3, ...)</code>，<code>generate_report()</code> 填入 <code>capital</code>，並在 <code>config()</code> 設定 <code>lot_size</code></td>
 </tr>
 <tr>
 <td>低接（限價買在現價下方）</td>
@@ -2927,6 +2972,10 @@
 <tr>
 <td>每筆持倉獨立出場</td>
 <td>在 <code>on_position</code> 中使用 <code>match_uid=P.uid</code></td>
+</tr>
+<tr>
+<td>突破買進、跌破放空，只成交一邊</td>
+<td>兩張 <code>stop_rod</code> 委託填同一個 <code>match_uid</code>（例如 <code>'g1'</code>）</td>
 </tr>
 <tr>
 <td>條件不成立時撤單</td>
@@ -2957,7 +3006,7 @@
 <li><a href="../backtest-report/">商品設定與績效報告</a>：<code>config()</code> 的成本設定、比例下單與報表欄位</li>
 <li><a href="../recipes/">策略範例</a>：期貨反手、結算平倉等完整範例</li>
 </ul>
-<p class="sw-verified">最後驗證：2026-08-21</p>
+<p class="sw-verified">最後驗證：2026-12-24</p>
 
 
 

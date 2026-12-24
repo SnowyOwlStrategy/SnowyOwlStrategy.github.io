@@ -1472,10 +1472,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#繪圖指標-selfcharselfchar1" class="md-nav__link">
+  <a href="#繪圖指標-selfcharselfchar1selfchar2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        繪圖指標 self.char／self.char1
+        繪圖指標 self.char／self.char1／self.char2
       
     </span>
   </a>
@@ -2529,10 +2529,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#繪圖指標-selfcharselfchar1" class="md-nav__link">
+  <a href="#繪圖指標-selfcharselfchar1selfchar2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        繪圖指標 self.char／self.char1
+        繪圖指標 self.char／self.char1／self.char2
       
     </span>
   </a>
@@ -2746,7 +2746,7 @@
 <h2 id="row-的欄位"><code>row</code> 的欄位</h2>
 <p><code>feed_data()</code> 餵入時，<code>row</code> 的 key 如下（含一個自訂欄位 <code>mysig</code>）：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>[&#39;DateTime&#39;, &#39;Open&#39;, &#39;High&#39;, &#39;Low&#39;, &#39;Close&#39;, &#39;Volume&#39;, &#39;mysig&#39;,
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a> &#39;time&#39;, &#39;ts&#39;, &#39;char&#39;, &#39;char1&#39;, &#39;index&#39;]
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a> &#39;time&#39;, &#39;ts&#39;, &#39;char&#39;, &#39;char1&#39;, &#39;char2&#39;, &#39;index&#39;]
 </span></code></pre></div>
 <table>
 <thead>
@@ -2777,8 +2777,8 @@
 <td>14 碼字串 <code>'YYYYMMDDHHMMSS'</code></td>
 </tr>
 <tr>
-<td><code>char</code>／<code>char1</code></td>
-<td>主圖／副圖指標的 <code>dict</code>，等同 <code>self.char</code>／<code>self.char1</code></td>
+<td><code>char</code>／<code>char1</code>／<code>char2</code></td>
+<td>主圖／副圖／第二個副圖指標的 <code>dict</code>，等同 <code>self.char</code>／<code>self.char1</code>／<code>self.char2</code></td>
 </tr>
 <tr>
 <td><code>Settlement</code></td>
@@ -2792,7 +2792,7 @@
 </table>
 <p><code>feed_data()</code> 的 <code>args</code> 只指定哪一欄是時間、開、高、低、收、量，<code>row</code> 中的 key 一律為英文 <code>Open</code>／<code>High</code>／<code>Low</code>／<code>Close</code>／<code>Volume</code>。</p>
 <p><code>feed_tick_df()</code> 的 key 順序為：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>[&#39;time&#39;,&#39;Open&#39;,&#39;High&#39;,&#39;Low&#39;,&#39;Close&#39;,&#39;Volume&#39;, &lt;columns&gt;, &#39;DateTime&#39;,&#39;Settlement&#39;,&#39;index&#39;,&#39;ts&#39;,&#39;char&#39;,&#39;char1&#39;]
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>[&#39;time&#39;,&#39;Open&#39;,&#39;High&#39;,&#39;Low&#39;,&#39;Close&#39;,&#39;Volume&#39;, &lt;columns&gt;, &#39;DateTime&#39;,&#39;Settlement&#39;,&#39;char&#39;,&#39;char1&#39;,&#39;char2&#39;,&#39;index&#39;,&#39;ts&#39;]
 </span></code></pre></div>
 <p>判斷當根是否為結算日：<code>row['DateTime'] == row['Settlement']</code>。</p>
 <h2 id="持倉與委託">持倉與委託</h2>
@@ -2844,7 +2844,7 @@
 </tr>
 <tr>
 <td><code>uid</code></td>
-<td>這筆持倉的唯一識別碼，出場單以 <code>match_uid=P.uid</code> 綁定</td>
+<td>這筆持倉的唯一識別碼，出場單以 <code>match_uid=P.uid</code> 綁定；綁定同一個 <code>uid</code> 的委託為二擇一</td>
 </tr>
 </tbody>
 </table>
@@ -2894,8 +2894,8 @@
 <td>依規則名稱累計的統計，見下方「self.stats」</td>
 </tr>
 <tr>
-<td><code>self.char</code>／<code>self.char1</code></td>
-<td>主圖／副圖指標，見下方「繪圖指標」</td>
+<td><code>self.char</code>／<code>self.char1</code>／<code>self.char2</code></td>
+<td>主圖／副圖／第二個副圖指標，見下方「繪圖指標」</td>
 </tr>
 <tr>
 <td><code>self.tick_map</code></td>
@@ -2922,7 +2922,7 @@
 <div class="admonition note">
 <p class="admonition-title">保留屬性</p>
 <p>上表的屬性由框架維護，例如 <code>self.row</code> 每根 K 棒都會被換成當根資料，存入的其他內容不會保留。
-自訂狀態請使用其他名稱（例如 <code>self.my_feat</code>），不要覆寫 <code>row</code>、<code>row_list</code>、<code>char</code>、<code>positions</code>、<code>orders</code>、<code>global_qty</code>、<code>stats</code>、<code>Condition</code>、<code>PriceType</code>、<code>Ind</code>。</p>
+自訂狀態請使用其他名稱（例如 <code>self.my_feat</code>），不要覆寫 <code>row</code>、<code>row_list</code>、<code>char</code>、<code>char1</code>、<code>char2</code>、<code>positions</code>、<code>orders</code>、<code>global_qty</code>、<code>stats</code>、<code>Condition</code>、<code>PriceType</code>、<code>Ind</code>。</p>
 </div>
 <p>比例下單（數量填 0～1）時，沖銷後的持倉可能留下約 1e-17 的浮點殘量，框架以 1e-9 的容差處理。自行比較口數時，同樣以容差判斷，不要直接用 <code>== 0</code>。</p>
 <h3 id="selfstats">self.stats</h3>
@@ -2989,10 +2989,40 @@
 </span></code></pre></div>
 <p>要在部位結清後執行動作，在 <code>on_bar</code> 中讀取 <code>self.stats[rule]</code> 的 <code>close_count</code>／<code>realized_pnl</code>／<code>continue_wins</code>，或在回測後查看 <code>rp.trade_detail</code>。</p>
 <h3 id="自訂出場單與內建停損停利">自訂出場單與內建停損停利</h3>
-<p>出場單不帶 <code>match_uid</code> 時，會依序沖銷現有持倉。策略同時使用 <code>set_STL</code> 等內建停損停利或反手時，自訂的平倉單（例如數量 <code>-self.global_qty</code>）要等下一根才撮合；若持倉在這之前已被停損或反手平掉，這張單仍會成交，並反向開出一筆新倉（<code>rp.trade_detail</code> 的 <code>entry_rule</code> 會是這張出場單的規則名稱）。</p>
+<p>出場單不帶 <code>match_uid</code> 時，從最新的持倉開始沖銷。策略同時使用 <code>set_STL</code> 等內建停損停利或反手時，自訂的平倉單（例如數量 <code>-self.global_qty</code>）要等下一根才撮合；若持倉在這之前已被停損或反手平掉，這張單仍會成交，並反向開出一筆新倉（<code>rp.trade_detail</code> 的 <code>entry_rule</code> 會是這張出場單的規則名稱）。</p>
 <p>這種情況下，自訂平倉單在 <code>on_position</code> 中以 <code>match_uid=P.uid</code> 綁定個別持倉；持倉不存在時，框架會自動撤銷綁定的委託。寫法見 <a href="../backtest-order/">下單與成交</a>。</p>
-<h2 id="繪圖指標-selfcharselfchar1">繪圖指標 self.char／self.char1</h2>
-<p>寫進 <code>self.char</code>／<code>self.char1</code> 的數值會畫在 <code>core.show_monitor()</code> 與 <code>rp.dashboard()</code> 個股分析頁的 K 線上：<code>self.char</code> 疊在主圖，<code>self.char1</code> 畫在副圖；名稱含 <code>hist</code> 的指標畫成柱狀。</p>
+<h2 id="繪圖指標-selfcharselfchar1selfchar2">繪圖指標 self.char／self.char1／self.char2</h2>
+<p>寫進這三個屬性的數值會畫在 K 線圖上，名稱含 <code>hist</code> 的指標畫成柱狀。沒有寫入的副圖不顯示。</p>
+<table>
+<thead>
+<tr>
+<th>屬性</th>
+<th>位置</th>
+<th><code>core.show_monitor()</code></th>
+<th><code>rp.dashboard()</code> 個股分析頁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>self.char</code></td>
+<td>疊在主圖</td>
+<td>顯示</td>
+<td>顯示</td>
+</tr>
+<tr>
+<td><code>self.char1</code></td>
+<td>副圖</td>
+<td>顯示</td>
+<td>顯示</td>
+</tr>
+<tr>
+<td><code>self.char2</code></td>
+<td>第二個副圖</td>
+<td>顯示</td>
+<td>不顯示</td>
+</tr>
+</tbody>
+</table>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="bp">self</span><span class="o">.</span><span class="n">char</span><span class="p">[</span><span class="s1">&#39;fast&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fast</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>      <span class="c1"># 主圖</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="bp">self</span><span class="o">.</span><span class="n">char</span><span class="p">[</span><span class="s1">&#39;slow&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">slow</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 </span></code></pre></div>
@@ -3078,7 +3108,7 @@
 <li><a href="../backtest-tools/">技術指標與參數最佳化</a>：<code>self.Ind</code>、<code>bt.Tools.optimize()</code></li>
 <li><a href="../backtest/">回測概覽</a>：回測流程與單檔回測範例</li>
 </ul>
-<p class="sw-verified">最後驗證：2026-08-21</p>
+<p class="sw-verified">最後驗證：2026-12-24</p>
 
 
 
